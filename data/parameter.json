@@ -4,23 +4,192 @@
   "huerde_prozent": 5.0,
   "mehrheit_sitze": 316,
   "durchgaenge": 2500,
-  "parteien": ["union", "spd", "gruene", "linke", "bsw", "fdp", "sonst"],
-  "ohne_sitze": ["sonst"],
+  "parteien": [
+    "union",
+    "spd",
+    "gruene",
+    "linke",
+    "bsw",
+    "fdp",
+    "sonst"
+  ],
+  "ohne_sitze": [
+    "sonst"
+  ],
   "ausgangslagen": {
-    "mittel_8_institute": {"afd": 28.0, "union": 20.1, "spd": 13.8, "gruene": 15.5, "linke": 10.3, "bsw": 3.1, "fdp": 3.4, "sonst": 5.8},
-    "afd_niedrig_allensbach": {"afd": 26.0, "union": 22.0, "spd": 15.0, "gruene": 15.5, "linke": 10.0, "bsw": 3.0, "fdp": 3.5, "sonst": 5.0},
-    "afd_hoch_insa": {"afd": 29.0, "union": 19.0, "spd": 15.5, "gruene": 13.5, "linke": 10.0, "bsw": 3.5, "fdp": 3.5, "sonst": 6.0}
+    "mittel_8_institute": {
+      "afd": 28.0,
+      "union": 20.1,
+      "spd": 13.8,
+      "gruene": 15.5,
+      "linke": 10.3,
+      "bsw": 3.1,
+      "fdp": 3.4,
+      "sonst": 5.8
+    },
+    "afd_niedrig_allensbach": {
+      "afd": 26.0,
+      "union": 22.0,
+      "spd": 15.0,
+      "gruene": 15.5,
+      "linke": 10.0,
+      "bsw": 3.0,
+      "fdp": 3.5,
+      "sonst": 5.0
+    },
+    "afd_hoch_insa": {
+      "afd": 29.0,
+      "union": 19.0,
+      "spd": 15.5,
+      "gruene": 13.5,
+      "linke": 10.0,
+      "bsw": 3.5,
+      "fdp": 3.5,
+      "sonst": 6.0
+    }
   },
-  "unsicherheit_konzentration": {"gering": 300, "mittel": 60, "hoch": 15},
-  "umfragefehler": {"sd_min_prozentpunkte": 0.8, "sd_relativ": 0.06},
+  "unsicherheit_konzentration": {
+    "gering": 300,
+    "mittel": 60,
+    "hoch": 15
+  },
+  "umfragefehler": {
+    "sd_min_prozentpunkte": 0.8,
+    "sd_relativ": 0.06
+  },
   "dirichlet_alpha_min": 0.02,
   "szenarien": {
-    "startwerte": {"nichtwahl": 35, "auffang": 25, "zulauf_pp": 0, "gewichte": {"union": 45, "spd": 10, "gruene": 2, "linke": 5, "bsw": 12, "fdp": 8, "sonst": 18}},
-    "zurueck_zur_herkunft": {"nichtwahl": 40, "auffang": 19, "zulauf_pp": 0, "gewichte": {"union": 29, "spd": 22, "gruene": 5, "linke": 5, "bsw": 0, "fdp": 20, "sonst": 19}},
-    "auffangpartei_etabliert_sich": {"nichtwahl": 20, "auffang": 60, "zulauf_pp": 1, "gewichte": {"union": 45, "spd": 10, "gruene": 2, "linke": 5, "bsw": 12, "fdp": 8, "sonst": 18}},
-    "rueckzug_und_zersplitterung": {"nichtwahl": 50, "auffang": 10, "zulauf_pp": 0, "gewichte": {"union": 30, "spd": 8, "gruene": 1, "linke": 5, "bsw": 14, "fdp": 7, "sonst": 35}},
-    "rueckkehr_zur_mitte": {"nichtwahl": 25, "auffang": 5, "zulauf_pp": 0, "gewichte": {"union": 65, "spd": 12, "gruene": 2, "linke": 4, "bsw": 7, "fdp": 6, "sonst": 4}}
+    "startwerte": {
+      "nichtwahl": 35,
+      "auffang": 25,
+      "zulauf_pp": 0,
+      "gewichte": {
+        "union": 45,
+        "spd": 10,
+        "gruene": 2,
+        "linke": 5,
+        "bsw": 12,
+        "fdp": 8,
+        "sonst": 18
+      }
+    },
+    "zurueck_zur_herkunft": {
+      "nichtwahl": 40,
+      "auffang": 19,
+      "zulauf_pp": 0,
+      "gewichte": {
+        "union": 29,
+        "spd": 22,
+        "gruene": 5,
+        "linke": 5,
+        "bsw": 0,
+        "fdp": 20,
+        "sonst": 19
+      }
+    },
+    "auffangpartei_etabliert_sich": {
+      "nichtwahl": 20,
+      "auffang": 60,
+      "zulauf_pp": 1,
+      "gewichte": {
+        "union": 45,
+        "spd": 10,
+        "gruene": 2,
+        "linke": 5,
+        "bsw": 12,
+        "fdp": 8,
+        "sonst": 18
+      }
+    },
+    "rueckzug_und_zersplitterung": {
+      "nichtwahl": 50,
+      "auffang": 10,
+      "zulauf_pp": 0,
+      "gewichte": {
+        "union": 30,
+        "spd": 8,
+        "gruene": 1,
+        "linke": 5,
+        "bsw": 14,
+        "fdp": 7,
+        "sonst": 35
+      }
+    },
+    "laut_umfrage_insa_2025": {
+      "nichtwahl": 30,
+      "auffang": 0,
+      "zulauf_pp": 0,
+      "gewichte": {
+        "union": 8,
+        "spd": 4,
+        "gruene": 3,
+        "linke": 4,
+        "bsw": 24,
+        "fdp": 8,
+        "sonst": 19
+      }
+    },
+    "rueckkehr_zur_mitte": {
+      "nichtwahl": 25,
+      "auffang": 5,
+      "zulauf_pp": 0,
+      "gewichte": {
+        "union": 65,
+        "spd": 12,
+        "gruene": 2,
+        "linke": 4,
+        "bsw": 7,
+        "fdp": 6,
+        "sonst": 4
+      }
+    }
   },
-  "koalitionen": [["union", "spd"], ["union", "gruene"], ["union", "spd", "gruene"], ["spd", "gruene", "linke"], ["union", "auffang"]],
-  "verbal": [[0.9, "sehr wahrscheinlich"], [0.6, "wahrscheinlich"], [0.4, "offen", "strikt"], [0.1, "unwahrscheinlich", "strikt"], [0.0, "sehr unwahrscheinlich"]]
+  "koalitionen": [
+    [
+      "union",
+      "spd"
+    ],
+    [
+      "union",
+      "gruene"
+    ],
+    [
+      "union",
+      "spd",
+      "gruene"
+    ],
+    [
+      "spd",
+      "gruene",
+      "linke"
+    ],
+    [
+      "union",
+      "auffang"
+    ]
+  ],
+  "verbal": [
+    [
+      0.9,
+      "sehr wahrscheinlich"
+    ],
+    [
+      0.6,
+      "wahrscheinlich"
+    ],
+    [
+      0.4,
+      "offen",
+      "strikt"
+    ],
+    [
+      0.1,
+      "unwahrscheinlich",
+      "strikt"
+    ],
+    [
+      0.0,
+      "sehr unwahrscheinlich"
+    ]
+  ]
 }

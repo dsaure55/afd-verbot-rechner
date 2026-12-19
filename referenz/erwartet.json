@@ -1,5 +1,5 @@
 {
- "hinweis": "Mit referenz/modell.py erzeugt und gegen index.html geprüft (Karten identisch, Koalitionswahrscheinlichkeiten max. 2 Prozentpunkte Abweichung bei unterschiedlichem Zufall). Stand 2026-12-19.",
+ "hinweis": "Mit referenz/modell.py erzeugt und gegen index.html geprüft (Karten identisch, Koalitionswahrscheinlichkeiten max. 2 Prozentpunkte Abweichung bei unterschiedlichem Zufall). Stand 2026-12-19, Version 1.2.",
  "ausgangslage": "mittel_8_institute",
  "szenarien": {
   "startwerte": {
@@ -368,6 +368,99 @@
     0.95,
     1.0,
     0.9964,
+    0.0
+   ]
+  },
+  "laut_umfrage_insa_2025": {
+   "anteile_deterministisch": {
+    "union": 24.389,
+    "spd": 16.288,
+    "gruene": 17.838,
+    "linke": 12.467,
+    "bsw": 10.721,
+    "fdp": 6.157,
+    "sonst": 12.14,
+    "auffang": 0.0
+   },
+   "sitze_deterministisch": {
+    "union": 175,
+    "spd": 117,
+    "gruene": 128,
+    "linke": 89,
+    "bsw": 77,
+    "fdp": 44
+   },
+   "faustregel": 16.36,
+   "karte": [
+    [
+     "c2",
+     "c2",
+     "c2",
+     "c2",
+     "c2",
+     null,
+     null
+    ],
+    [
+     "c2",
+     "c2",
+     "c2",
+     "c2",
+     "c2",
+     "c2",
+     null
+    ],
+    [
+     "c2",
+     "c2",
+     "c2",
+     "c2",
+     "c2",
+     "c2",
+     "c2"
+    ],
+    [
+     "c2",
+     "c2",
+     "c2",
+     "c2",
+     "c2",
+     "c2",
+     "c2"
+    ],
+    [
+     "c2",
+     "c2",
+     "c2",
+     "c2",
+     "c2",
+     "c2",
+     "c2"
+    ],
+    [
+     "c2",
+     "c2",
+     "c2",
+     "c2",
+     "c2",
+     "c2",
+     "c2"
+    ],
+    [
+     "c2",
+     "c2",
+     "c2",
+     "c2",
+     "c2",
+     "c2",
+     "c2"
+    ]
+   ],
+   "koalitionen_seed1_n2500": [
+    0.1096,
+    0.2532,
+    1.0,
+    0.9364,
     0.0
    ]
   },

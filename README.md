@@ -4,7 +4,7 @@ Ein allgemein verständlicher Wenn-dann-Rechner. Er spielt ein Gedankenexperimen
 
 **Zum Rechner:** https://dsaure55.github.io/afd-verbot-rechner/
 
-Ein Szenario-Modell zum Durchdenken. Keine Prognose, keine Wahlempfehlung und kein Urteil darüber, ob ein Verbot geboten ist. Version 1.1, Stand: 19. Dezember 2026.
+Ein Szenario-Modell zum Durchdenken. Keine Prognose, keine Wahlempfehlung und kein Urteil darüber, ob ein Verbot geboten ist. Version 1.2, Stand: 19. Dezember 2026.
 
 ## Inhalt
 

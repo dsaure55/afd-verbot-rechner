@@ -1,6 +1,6 @@
 # Methodik: Szenario-Rechner „Was wäre, wenn die AfD vor der nächsten Wahl verboten würde?“
 
-Stand: 19. Dezember 2026 · Version 1.1 · Rechner: https://dsaure55.github.io/afd-verbot-rechner/
+Stand: 19. Dezember 2026 · Version 1.2 · Rechner: https://dsaure55.github.io/afd-verbot-rechner/
 
 Dieses Dokument beschreibt das Modell vollständig, damit es extern nachgerechnet und kritisiert werden kann. Alle Zahlen der Webseite lassen sich mit der Referenzimplementierung in `referenz/modell.py` reproduzieren. Sie braucht nur die Python-Standardbibliothek.
 
@@ -77,7 +77,7 @@ Deterministisch (ohne Zufall) für $n_v, n_f \in \{0, 10, \dots, 60\}$ mit den �
 | Umfragefehler | $\sigma = \max(0{,}8;\; 0{,}06 \cdot b)$ | übliche Abweichung Umfrage–Wahlergebnis | gut |
 | Nichtwahl $n_v$ | 35 % | KAS 2021: 50 % der AfD-Anhänger ohne Zweitpräferenz; INSA 2025: 30 % würden nicht wählen; weitere Befragung (zitiert bei Volksverpetzer): rund 46 % | teilweise |
 | Auffangpartei $n_f$ | 25 % | Vlaams Blok/Vlaams Belang (BE), Batasuna (ES), DKP nach KPD-Verbot; Ersatzorganisationen nach § 33 PartG verboten | Schätzung |
-| Gewichte des Rests | Union 45, Sonstige 18, BSW 12, SPD 10, FDP 8, Linke 5, Grüne 2 | Richtung: KAS 2021 (Union häufigste Zweitpräferenz); Höhe geschätzt | Schätzung |
+| Gewichte des Rests | Union 45, Sonstige 18, BSW 12, SPD 10, FDP 8, Linke 5, Grüne 2 | Richtung: KAS 2021 (Union häufigste Zweitpräferenz); widersprochen von INSA 2025 (BSW vorn, Union 8 %); Höhe geschätzt | Schätzung |
 | Zulauf $z$ | 0 | keine Daten | Schätzung |
 | Unsicherheit $k$ | 60 („mittel“); 300 / 15 für gering / hoch | Setzung | Annahme |
 | Wahlrecht | 630 Sitze, Sainte-Laguë, 5 %-Hürde | geltendes Bundeswahlrecht, vereinfacht | gut |
@@ -90,9 +90,12 @@ Deterministisch (ohne Zufall) für $n_v, n_f \in \{0, 10, \dots, 60\}$ mit den �
 | Zurück zur Herkunft | 40 | 19 | 0 | 29/22/5/5/0/20/19 |
 | Auffangpartei etabliert sich | 20 | 60 | 1 | 45/10/2/5/12/8/18 |
 | Rückzug und Zersplitterung | 50 | 10 | 0 | 30/8/1/5/14/7/35 |
+| Laut Umfrage (INSA 2025) | 30 | 0 | 0 | 8/4/3/4/24/8/19 |
 | Rückkehr zur Mitte | 25 | 5 | 0 | 65/12/2/4/7/6/4 |
 
 „Zurück zur Herkunft“ leitet sich aus der Bertelsmann-Schätzung der Wählerwanderung 2025 ab: Stammwähler (38 %) je zur Hälfte Nichtwahl und Auffangpartei; Zugänge aus dem Nichtwählerlager und Erstwähler zurück in die Nichtwahl; Zugänge von anderen Parteien proportional zurück. Annahme: Die Zugewinne seit 2025 folgen demselben Muster.
+
+„Laut Umfrage (INSA 2025)“ übernimmt die berichteten Anteile einer INSA-Umfrage für die Bild-Zeitung (Mai 2025) direkt: 30 % Nichtwahl, 24 % BSW, je 8 % Union und FDP, je 4 % SPD und Linke, 3 % Grüne. Die rund 19 % ohne Angabe werden als Kleinparteien gezählt; sie könnten auch Unentschlossene oder Nichtwähler sein. Eine Auffangpartei stand nicht zur Auswahl, deshalb ist $n_f = 0$. Plausibilitätsprüfung: Das Szenario ergibt für das BSW rund 11 %, genau den Wert, den die Umfrage selbst für eine Wahl ohne AfD auswies.
 
 ## 5. Referenzergebnisse
 
@@ -104,6 +107,7 @@ Ausgangslage Mittelwert, Unsicherheit mittel, 2.500 Durchgänge, `seed=1`. Mehrh
 | Zurück zur Herkunft | 72 | 70 | 100 | 99 | 0 | 5,9 % | 11,2 Pp. |
 | Auffangpartei etabliert sich | 1 | 5 | 100 | 34 | 40 | 18,9 % | 5,5 Pp. |
 | Rückzug und Zersplitterung | 88 | 95 | 100 | 100 | 0 | 3,1 % | 13,9 Pp. |
+| Laut Umfrage (INSA 2025) | 11 | 25 | 100 | 94 | 0 | 0 % | 8,3 Pp. |
 | Rückkehr zur Mitte | 100 | 100 | 100 | 87 | 0 | 1,4 % | 7,0 Pp. |
 
 **Hinweis zur Lesart:** Ein großer Teil der Mehrheitsverschiebung entsteht durch *verlorene Stimmen*. In den Startwerten liegen Sonstige, BSW und FDP zusammen bei rund 18 % der gültigen Stimmen und bekommen meist keine Sitze. Dadurch reichen schon gut 41 % der gültigen Stimmen für eine Mehrheit der Sitze. Wie BSW und FDP an der 5 %-Hürde abschneiden, beeinflusst die Ergebnisse deshalb stark.
@@ -142,7 +146,7 @@ Die Webseite (JavaScript, `index.html`) und die Referenz (Python) wurden am 19.1
 
 ## 7. Bekannte Schwächen und offene Punkte
 
-- **Gewichte des Rests sind geschätzt.** Die KAS-Studie stammt von Februar 2021, als die AfD bei rund 10 % lag. Eine INSA-Umfrage für die Bild-Zeitung (Mai 2025) nennt für AfD-Wähler nach einem Verbot: 30 % Nichtwahl, 24 % BSW, je 8 % Union und FDP, je 4 % SPD und Linke, 3 % Grüne, rund 19 % nicht berichtet. Danach wäre die Union deutlich weniger Ziel als in den Startwerten. Diese Umfrage ist noch nicht als Szenario eingebaut. Eine weitere, hier nicht geprüfte Umfrage der Zeit soll die FDP als erste Anlaufstelle sehen.
+- **Die Datenlage zur Kernfrage ist dünn und widersprüchlich.** Die Gewichte der Startwerte stützen sich in der Richtung auf die KAS-Studie von Februar 2021, als die AfD bei rund 10 % lag. Die einzige gefundene direkte Umfrage zum Verbotsfall (INSA 2025, als Szenario eingebaut) sieht das BSW statt der Union als Hauptziel. Mit diesen Werten wird eine Mehrheit von Union und SPD unwahrscheinlich (11 %), während sie in den Startwerten wahrscheinlich ist (66 %). Eine weitere, hier nicht geprüfte Umfrage der Zeit soll die FDP als erste Anlaufstelle sehen. Eine aktuelle, repräsentative Befragung zur Frage „Was würden Sie nach einem Verbot wählen?“ wäre der wichtigste nächste Schritt.
 - **Sonstige** werden als ein Posten modelliert. Eine einzelne Kleinpartei, die über 5 % springt, ist nicht abgebildet, außer als „Auffangpartei“.
 - **Unabhängige Umfragefehler.** In der Praxis sind Fehler oft korreliert, zum Beispiel zwischen Lagern.
 - **Dirichlet-Struktur.** Die Unsicherheit der Aufteilung ist über einen einzigen Parameter $k$ gesteuert, unabhängig von der Belegstärke der einzelnen Annahmen.
@@ -152,6 +156,7 @@ Die Webseite (JavaScript, `index.html`) und die Referenz (Python) wurden am 19.1
 
 ## 8. Änderungen
 
+- **1.2 (19.12.2026):** Szenario „Laut Umfrage (INSA 2025)“ ergänzt. Belegstärke der Union-Annahme auf „Schätzung“ herabgestuft, KAS-Studie überall mit Jahr 2021 gekennzeichnet.
 - **1.1 (19.12.2026):** Fehler behoben: Der Sammelposten „Sonstige“ bekam Sitze, sobald er zusammen 5 % erreichte. Das verringerte die Sitze aller anderen Parteien und unterschätzte die Mehrheitschancen deutlich (zum Beispiel Union + SPD in den Startwerten 66 % statt 10 %). Referenzimplementierung, Tests und diese Methodik ergänzt. Verbale Schwellen im Glossar präzisiert.
 - **1.0 (19.12.2026):** Erste Veröffentlichung.
 
