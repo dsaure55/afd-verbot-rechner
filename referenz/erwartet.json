@@ -1,0 +1,466 @@
+{
+ "hinweis": "Mit referenz/modell.py erzeugt und gegen index.html geprüft (Karten identisch, Koalitionswahrscheinlichkeiten max. 2 Prozentpunkte Abweichung bei unterschiedlichem Zufall). Stand 2026-12-19.",
+ "ausgangslage": "mittel_8_institute",
+ "szenarien": {
+  "startwerte": {
+   "anteile_deterministisch": {
+    "union": 27.871,
+    "spd": 16.541,
+    "gruene": 17.432,
+    "linke": 12.04,
+    "bsw": 4.927,
+    "fdp": 4.763,
+    "sonst": 8.665,
+    "auffang": 7.761
+   },
+   "sitze_deterministisch": {
+    "union": 215,
+    "spd": 128,
+    "gruene": 134,
+    "linke": 93,
+    "auffang": 60
+   },
+   "faustregel": 16.11,
+   "karte": [
+    [
+     "c2",
+     "c2",
+     "c2",
+     "c2",
+     "c2",
+     null,
+     null
+    ],
+    [
+     "c1",
+     "c2",
+     "c2",
+     "c2",
+     "c2",
+     "c2",
+     null
+    ],
+    [
+     "c2",
+     "c1",
+     "c1",
+     "c1",
+     "c2",
+     "c2",
+     "c2"
+    ],
+    [
+     "c1",
+     "c1",
+     "c1",
+     "c1",
+     "c1",
+     "c1",
+     "c1"
+    ],
+    [
+     "c1",
+     "c1",
+     "c1",
+     "c1",
+     "c1",
+     "c1",
+     "c1"
+    ],
+    [
+     "c1",
+     "c1",
+     "c1",
+     "c1",
+     "c1",
+     "c1",
+     "c1"
+    ],
+    [
+     "c1",
+     "c1",
+     "c1",
+     "c1",
+     "c1",
+     "c1",
+     "c1"
+    ]
+   ],
+   "koalitionen_seed1_n2500": [
+    0.656,
+    0.7716,
+    1.0,
+    0.8596,
+    0.0004
+   ]
+  },
+  "zurueck_zur_herkunft": {
+   "anteile_deterministisch": {
+    "union": 26.384,
+    "spd": 18.385,
+    "gruene": 18.101,
+    "linke": 12.245,
+    "bsw": 3.491,
+    "fdp": 6.414,
+    "sonst": 8.988,
+    "auffang": 5.991
+   },
+   "sitze_deterministisch": {
+    "union": 190,
+    "spd": 133,
+    "gruene": 130,
+    "linke": 88,
+    "fdp": 46,
+    "auffang": 43
+   },
+   "faustregel": 15.86,
+   "karte": [
+    [
+     "c2",
+     "c2",
+     "c2",
+     "c2",
+     "c2",
+     null,
+     null
+    ],
+    [
+     "c2",
+     "c2",
+     "c2",
+     "c2",
+     "c2",
+     "c2",
+     null
+    ],
+    [
+     "c2",
+     "c2",
+     "c2",
+     "c2",
+     "c2",
+     "c2",
+     "c2"
+    ],
+    [
+     "c1",
+     "c2",
+     "c2",
+     "c2",
+     "c2",
+     "c2",
+     "c1"
+    ],
+    [
+     "c1",
+     "c1",
+     "c1",
+     "c1",
+     "c1",
+     "c1",
+     "c1"
+    ],
+    [
+     "c1",
+     "c1",
+     "c1",
+     "c1",
+     "c1",
+     "c1",
+     "c1"
+    ],
+    [
+     "c1",
+     "c1",
+     "c1",
+     "c1",
+     "c1",
+     "c1",
+     "c1"
+    ]
+   ],
+   "koalitionen_seed1_n2500": [
+    0.7216,
+    0.6956,
+    1.0,
+    0.9936,
+    0.0
+   ]
+  },
+  "auffangpartei_etabliert_sich": {
+   "anteile_deterministisch": {
+    "union": 23.653,
+    "spd": 15.016,
+    "gruene": 16.325,
+    "linke": 11.063,
+    "bsw": 3.944,
+    "fdp": 4.024,
+    "sonst": 7.119,
+    "auffang": 18.856
+   },
+   "sitze_deterministisch": {
+    "union": 176,
+    "spd": 111,
+    "gruene": 121,
+    "linke": 82,
+    "auffang": 140
+   },
+   "faustregel": 13.29,
+   "karte": [
+    [
+     "c2",
+     "c2",
+     "c2",
+     "c2",
+     "c2",
+     null,
+     null
+    ],
+    [
+     "c2",
+     "c2",
+     "c2",
+     "c2",
+     "c2",
+     "c2",
+     null
+    ],
+    [
+     "c2",
+     "c1",
+     "c1",
+     "c2",
+     "c2",
+     "c2",
+     "c2"
+    ],
+    [
+     "c1",
+     "c1",
+     "c1",
+     "c1",
+     "c1",
+     "c1",
+     "c2"
+    ],
+    [
+     "c1",
+     "c1",
+     "c1",
+     "c1",
+     "c1",
+     "c1",
+     "c1"
+    ],
+    [
+     "c1",
+     "c1",
+     "c1",
+     "c1",
+     "c1",
+     "c1",
+     "c1"
+    ],
+    [
+     "c1",
+     "c1",
+     "c1",
+     "c1",
+     "c1",
+     "c1",
+     "c1"
+    ]
+   ],
+   "koalitionen_seed1_n2500": [
+    0.0092,
+    0.0496,
+    1.0,
+    0.3384,
+    0.3964
+   ]
+  },
+  "rueckzug_und_zersplitterung": {
+   "anteile_deterministisch": {
+    "union": 27.279,
+    "spd": 17.088,
+    "gruene": 18.153,
+    "linke": 12.628,
+    "bsw": 5.428,
+    "fdp": 4.865,
+    "sonst": 11.302,
+    "auffang": 3.256
+   },
+   "sitze_deterministisch": {
+    "union": 213,
+    "spd": 134,
+    "gruene": 142,
+    "linke": 99,
+    "bsw": 42
+   },
+   "faustregel": 15.36,
+   "karte": [
+    [
+     "c2",
+     "c2",
+     "c2",
+     "c2",
+     "c2",
+     null,
+     null
+    ],
+    [
+     "c2",
+     "c2",
+     "c2",
+     "c2",
+     "c2",
+     "c2",
+     null
+    ],
+    [
+     "c2",
+     "c2",
+     "c1",
+     "c2",
+     "c2",
+     "c2",
+     "c2"
+    ],
+    [
+     "c2",
+     "c2",
+     "c2",
+     "c2",
+     "c1",
+     "c1",
+     "c1"
+    ],
+    [
+     "c1",
+     "c1",
+     "c1",
+     "c1",
+     "c1",
+     "c1",
+     "c1"
+    ],
+    [
+     "c1",
+     "c1",
+     "c1",
+     "c1",
+     "c1",
+     "c1",
+     "c1"
+    ],
+    [
+     "c1",
+     "c1",
+     "c1",
+     "c1",
+     "c1",
+     "c1",
+     "c1"
+    ]
+   ],
+   "koalitionen_seed1_n2500": [
+    0.8812,
+    0.95,
+    1.0,
+    0.9964,
+    0.0
+   ]
+  },
+  "rueckkehr_zur_mitte": {
+   "anteile_deterministisch": {
+    "union": 35.312,
+    "spd": 17.368,
+    "gruene": 17.088,
+    "linke": 11.918,
+    "bsw": 4.809,
+    "fdp": 4.92,
+    "sonst": 7.08,
+    "auffang": 1.505
+   },
+   "sitze_deterministisch": {
+    "union": 272,
+    "spd": 134,
+    "gruene": 132,
+    "linke": 92
+   },
+   "faustregel": 16.61,
+   "karte": [
+    [
+     "c2",
+     "c2",
+     "c2",
+     "c2",
+     "c2",
+     null,
+     null
+    ],
+    [
+     "c1",
+     "c1",
+     "c1",
+     "c2",
+     "c2",
+     "c2",
+     null
+    ],
+    [
+     "c1",
+     "c1",
+     "c1",
+     "c1",
+     "c1",
+     "c2",
+     "c2"
+    ],
+    [
+     "c1",
+     "c1",
+     "c1",
+     "c1",
+     "c1",
+     "c1",
+     "c1"
+    ],
+    [
+     "c1",
+     "c1",
+     "c1",
+     "c1",
+     "c1",
+     "c1",
+     "c1"
+    ],
+    [
+     "c1",
+     "c1",
+     "c1",
+     "c1",
+     "c1",
+     "c1",
+     "c1"
+    ],
+    [
+     "c1",
+     "c1",
+     "c1",
+     "c1",
+     "c1",
+     "c1",
+     "c1"
+    ]
+   ],
+   "koalitionen_seed1_n2500": [
+    1.0,
+    1.0,
+    1.0,
+    0.8652,
+    0.0008
+   ]
+  }
+ }
+}

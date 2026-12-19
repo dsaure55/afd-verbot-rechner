@@ -279,7 +279,7 @@ dt{font-weight:600}dd{margin:2px 0 0;font-size:15px}
     <div><b>Gesagt ist nicht gewählt</b><p>Zweitpräferenzen stammen aus Umfragen, in denen niemand wirklich vor der Wahl stand. Echtes Verhalten kann abweichen.</p></div>
     <div><b>Der Wahlkampf fehlt</b><p>Ob ein Verbot als Schutz der Demokratie oder als Ausschalten der Konkurrenz wahrgenommen wird, hängt von Debatten ab, die sich nicht vorhersagen lassen.</p></div>
     <div><b>Der Bund ist nicht die Länder</b><p>In Ostdeutschland ist die AfD viel stärker. Dort würde ein Verbot Landtage und Kommunalparlamente weit stärker umwälzen.</p></div>
-    <div><b>Das Wahlrecht ist vereinfacht</b><p>Nicht berücksichtigt: Direktmandate, die Grundmandatsklausel (drei gewonnene Wahlkreise reichen auch unter 5 %) und die Sonderregel für den SSW.</p></div>
+    <div><b>Das Wahlrecht ist vereinfacht</b><p>Nicht berücksichtigt: Direktmandate, die Grundmandatsklausel (drei gewonnene Wahlkreise reichen auch unter 5 %) und die Sonderregel für den SSW. „Sonstige“ gilt als Sammelposten vieler Kleinparteien und bekommt keine Sitze.</p></div>
     <div><b>Kein Urteil über das Verbot</b><p>Der Rechner zeigt mögliche Folgen für Mehrheiten. Ob ein Verbot rechtlich geboten oder politisch klug ist, beantwortet er nicht.</p></div>
   </div>
 </section>
@@ -288,7 +288,7 @@ dt{font-weight:600}dd{margin:2px 0 0;font-size:15px}
   <h2>Begriffe, kurz erklärt</h2>
   <dl>
     <div><dt>Durchgang</dt><dd>Eine durchgespielte Wahl mit leicht zufälligen Werten. Aus 2.500 Durchgängen ergibt sich, was oft und was nur selten passiert.</dd></div>
-    <div><dt>„Wahrscheinlich“, „offen“ …</dt><dd>Sehr wahrscheinlich: in mindestens 9 von 10 Durchgängen. Wahrscheinlich: 6 bis 8 von 10. Offen: 4 bis 6 von 10. Unwahrscheinlich: 1 bis 3 von 10. Sehr unwahrscheinlich: seltener.</dd></div>
+    <div><dt>„Wahrscheinlich“, „offen“ …</dt><dd>Sehr wahrscheinlich: in mindestens 90 % der Durchgänge. Wahrscheinlich: 60 bis unter 90 %. Offen: über 40 bis unter 60 %. Unwahrscheinlich: über 10 bis 40 %. Sehr unwahrscheinlich: 10 % oder weniger.</dd></div>
     <div><dt>5-%-Hürde</dt><dd>Parteien unter 5 % der gültigen Zweitstimmen bekommen keine Sitze. Ihre Stimmen verfallen, die übrigen Parteien bekommen dadurch anteilig mehr Sitze.</dd></div>
     <div><dt>Sainte-Laguë</dt><dd>Das Rechenverfahren, mit dem die Sitze im Bundestag möglichst genau nach Stimmenanteilen verteilt werden.</dd></div>
     <div><dt>Ersatzorganisation</dt><dd>Eine Gruppe, die die verfassungsfeindlichen Ziele einer verbotenen Partei an ihrer Stelle weiterverfolgt. Nach dem Parteiengesetz ebenfalls verboten.</dd></div>
@@ -316,7 +316,8 @@ footer a{color:inherit}
    <li><a href="https://www.beck-aktuell.de/heute-im-recht/rechtspolitik-gesetzgebung/interview-afd-verbot-neuwahlen-misstrauensvotum-bundestag-mehrheit-2025-07-24">beck-aktuell: Interview mit Markus Thiel zu Mandatsverlust und Neuwahlen</a></li>
    <li><a href="https://www.gesis.org/gles">GLES bei GESIS</a>: Mit diesen Daten ließen sich die geschätzten Gewichte durch gemessene ersetzen.</li>
   </ul>
-  <p class="note">Ein Szenario-Modell zum Durchdenken. Es trifft keine Vorhersage und gibt keine Wahlempfehlung. Stand: 19. Dezember 2026.</p>
+  <p><b>Methodik, Code und Tests zum Nachrechnen:</b> <a href="https://github.com/dsaure55/afd-verbot-rechner">github.com/dsaure55/afd-verbot-rechner</a> (vollständige Beschreibung in METHODIK.md, Referenzimplementierung in Python). Fehler und Einwände gern als Issue.</p>
+  <p class="note">Ein Szenario-Modell zum Durchdenken. Es trifft keine Vorhersage und gibt keine Wahlempfehlung. Version 1.1, Stand: 19. Dezember 2026.</p>
  </div>
 </footer>
 
@@ -362,7 +363,7 @@ $('bpre').innerHTML=BASES.map(b=>`<button type="button" data-b="${b.id}">${b.n}<
 const norm=()=>{let u=0,v=0;while(!u)u=Math.random();while(!v)v=Math.random();return Math.sqrt(-2*Math.log(u))*Math.cos(2*Math.PI*v)};
 function gam(a){if(a<1)return gam(a+1)*Math.pow(Math.random(),1/a);const d=a-1/3,c=1/Math.sqrt(9*d);for(;;){let x,v;do{x=norm();v=1+c*x}while(v<=0);v=v*v*v;const u=Math.random();if(u<1-0.0331*x**4)return d*v;if(Math.log(u)<0.5*x*x+d*(1-v+Math.log(v)))return d*v}}
 const dir=a=>{const g=a.map(x=>gam(Math.max(x,0.02)));const s=g.reduce((p,q)=>p+q,0);return g.map(x=>x/s)};
-function sl(sh,seats=630){const ks=Object.keys(sh).filter(k=>sh[k]>=5);const out={};ks.forEach(k=>out[k]=0);for(let i=0;i<seats;i++){let best=null,bv=-1;for(const k of ks){const v=sh[k]/(2*out[k]+1);if(v>bv){bv=v;best=k}}out[best]++}return out}
+function sl(sh,seats=630){const ks=Object.keys(sh).filter(k=>k!=='sonst'&&sh[k]>=5);const out={};ks.forEach(k=>out[k]=0);for(let i=0;i<seats;i++){let best=null,bv=-1;for(const k of ks){const v=sh[k]/(2*out[k]+1);if(v>bv){bv=v;best=k}}out[best]++}return out}
 function lr(vals,total){const fl=vals.map(v=>Math.floor(v));let r=total-fl.reduce((a,b)=>a+b,0);vals.map((v,i)=>[v-fl[i],i]).sort((a,b)=>b[0]-a[0]).forEach(([,i])=>{if(r>0){fl[i]++;r--}});return fl}
 const q=(a,p)=>{const s=[...a].sort((x,y)=>x-y);return s[Math.min(s.length-1,Math.floor(p*s.length))]};
 const word=p=>p>=0.9?['sehr wahrscheinlich','v5']:p>=0.6?['wahrscheinlich','v4']:p>0.4?['offen','v3']:p>0.1?['unwahrscheinlich','v2']:['sehr unwahrscheinlich','v1'];
@@ -419,7 +420,7 @@ function run(){
   keys.forEach(k=>{sh[k].push(v[k]);se[k].push(s[k]||0)});
   COAL.forEach((c,j)=>{if(c.m.reduce((t,k)=>t+(s[k]||0),0)>=316)cw[j]++});
  }
- const med={},seatMed={},pin={};keys.forEach(k=>{med[k]=q(sh[k],.5);seatMed[k]=q(se[k],.5);pin[k]=sh[k].filter(x=>x>=5).length/N});
+ const med={},seatMed={},pin={};keys.forEach(k=>{med[k]=q(sh[k],.5);seatMed[k]=q(se[k],.5);pin[k]=k==='sonst'?0:sh[k].filter(x=>x>=5).length/N});
  const order=[...keys].sort((a,b)=>med[b]-med[a]);
  const cn=(m,sep)=>{const o=[...m].sort((a,b)=>med[b]-med[a]).map(sn);return sep?o.slice(0,-1).join(', ')+' und '+o[o.length-1]:o.join(' + ')};
  const loss=q(toLoss,.5);
@@ -446,7 +447,7 @@ function run(){
  /* Zahlen */
  const max=Math.max(40,...keys.map(k=>q(sh[k],.9)))*1.05;
  $('bars').innerHTML=order.map(k=>{const lo=q(sh[k],.1),hi=q(sh[k],.9),m=med[k],p=pin[k];
-  return `<div class="row"><div class="nm">${nm(k)}</div><div class="track"><div class="fill" style="width:${m/max*100}%;background:${col(k)}"></div><div class="ci" style="left:${lo/max*100}%;width:${Math.max(.5,(hi-lo)/max*100)}%"></div><div class="thr" style="left:${5/max*100}%"></div></div><div class="val">${de(m)} % · ${seatMed[k]} Sitze<small>${p<0.995&&p>0.005?'im Bundestag: '+Math.round(p*100)+' %':'Spanne '+de(lo)+'–'+de(hi)+' %'}</small></div></div>`}).join('');
+  return `<div class="row"><div class="nm">${nm(k)}</div><div class="track"><div class="fill" style="width:${m/max*100}%;background:${col(k)}"></div><div class="ci" style="left:${lo/max*100}%;width:${Math.max(.5,(hi-lo)/max*100)}%"></div><div class="thr" style="left:${5/max*100}%"></div></div><div class="val">${de(m)} % · ${seatMed[k]} Sitze<small>${k==='sonst'?'viele Kleinparteien, je unter 5 %':p<0.995&&p>0.005?'im Bundestag: '+Math.round(p*100)+' %':'Spanne '+de(lo)+'–'+de(hi)+' %'}</small></div></div>`}).join('');
  const b0={};KB.forEach(k=>b0[k]=S.b[k]/bs*100);
  const s0=sl(b0),sMed=sl(med);
  const so=['linke','spd','gruene','bsw','fdp','sonst','union','nf','afd'];
