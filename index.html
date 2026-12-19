@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Was wäre, wenn die AfD vor der nächsten Wahl verboten würde?</title>
-<meta name="claude:search" content="Allgemein verständlicher Wenn-dann-Rechner zu einem Gedankenexperiment: Die AfD wird vor der nächsten Bundestagswahl verboten. Man wählt Szenarien oder stellt ein, wie viele frühere AfD-Wähler nicht wählen, eine Nachfolgepartei wählen oder zu anderen Parteien wechseln; die Seite zeigt 100 Wähler als Kästchen, einen Erklärtext, eine Szenario-Karte und mögliche Mehrheiten in Worten. Dazu Annahmen-Tabelle mit Belegstärke, Grenzen des Modells, Glossar und Quellen.">
+<meta name="claude:search" content="Allgemein verständlicher Wenn-dann-Rechner zu einem Gedankenexperiment: Die AfD wird vor der nächsten Bundestagswahl verboten. Man wählt Szenarien oder stellt ein, wie viele frühere AfD-Wähler nicht wählen, eine Auffangpartei wählen oder zu anderen Parteien wechseln; die Seite zeigt 100 Wähler als Kästchen, einen Erklärtext, eine Szenario-Karte und mögliche Mehrheiten in Worten. Dazu Annahmen-Tabelle mit Belegstärke, Grenzen des Modells, Glossar und Quellen.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@500;600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
 <style>
@@ -96,7 +96,7 @@ button:focus-visible,input:focus-visible,select:focus-visible,summary:focus-visi
     <div class="rule" id="rule"></div>
 
     <h3>Welche Mehrheiten wären dann möglich?</h3>
-    <p class="note">Rein rechnerisch: mindestens 316 von 630 Sitzen. Ob Parteien zusammenarbeiten wollen, ist eine politische Frage, die der Rechner nicht beantwortet. Die Zeile mit der Nachfolgepartei zeigt nur, wie viel Gewicht sie hätte. Die Parteien stehen jeweils in der Reihenfolge ihres Stimmenanteils.</p>
+    <p class="note">Rein rechnerisch: mindestens 316 von 630 Sitzen. Ob Parteien zusammenarbeiten wollen, ist eine politische Frage, die der Rechner nicht beantwortet. Die Zeile mit der Auffangpartei zeigt nur, wie viel Gewicht sie hätte. Die Parteien stehen jeweils in der Reihenfolge ihres Stimmenanteils.</p>
     <div class="maj" id="maj"></div>
   </div>
 
@@ -137,11 +137,12 @@ button:focus-visible,input:focus-visible,select:focus-visible,summary:focus-visi
       <p>Wer keine andere Partei für wählbar hält, bleibt womöglich zu Hause. Nebeneffekt: Weil weniger Stimmen abgegeben werden, wächst der Anteil aller anderen Parteien, auch ohne neue Wähler.</p>
       <p><b>Grundlage:</b> In einer Studie der Konrad-Adenauer-Stiftung konnte sich die Hälfte der AfD-Anhänger keine zweite Partei vorstellen. Laut Bertelsmann-Stiftung kam ein großer Teil der neuen AfD-Wähler 2025 aus dem Lager der Nichtwähler. <b>Plausibel:</b> 20 bis 50 %.</p></details>
 
-    <h3>2. Entsteht eine Nachfolgepartei?</h3>
-    <div class="sl"><label for="nf">Anteil der AfD-Wähler, die eine neue Partei wählen <output id="nf_o"></output></label><input type="range" id="nf" min="0" max="80" step="1" value="25"></div>
+    <h3>2. Entsteht eine Auffangpartei?</h3>
+    <div class="sl"><label for="nf">Anteil der AfD-Wähler, die eine Auffangpartei wählen <output id="nf_o"></output></label><input type="range" id="nf" min="0" max="80" step="1" value="25"></div>
     <details><summary>Was heißt das? <span class="ev w">Schätzung</span></summary>
-      <p>Gemeint ist eine neue Partei mit ähnlicher Ausrichtung, die rechtlich keine verbotene Ersatzorganisation ist. Ob sie zugelassen würde, entscheiden Behörden und Gerichte.</p>
-      <p><b>Grundlage:</b> In Belgien machte der 2004 verurteilte Vlaams Blok als Vlaams Belang weiter und blieb stark. In Spanien traten nach dem Batasuna-Verbot zeitweise Ersatzlisten an. In Deutschland sind Ersatzorganisationen ausdrücklich verboten, deshalb liegt der Startwert niedriger. <b>Plausibel:</b> 5 bis 60 %. Die unsicherste Annahme im Modell.</p></details>
+      <p><b>Wichtig:</b> Eine echte Nachfolgepartei, also die AfD unter neuem Namen mit denselben Leuten und Zielen, wäre verboten. Das Bundesverfassungsgericht muss mit dem Verbot auch Ersatzorganisationen verbieten.</p>
+      <p>Erlaubt ist aber eine <b>Auffangpartei</b>: eine neue oder schon bestehende Partei, die gemäßigter auftritt, die verfassungsfeindlichen Ziele nicht übernimmt und trotzdem einen Teil der AfD-Wähler gewinnt. Wähler kann man nicht verbieten. Wo die Grenze zur Ersatzorganisation verläuft, entscheiden im Zweifel Gerichte, bei bestehenden Parteien das Bundesverfassungsgericht.</p>
+      <p><b>Grundlage:</b> In Belgien machte der 2004 verurteilte Vlaams Blok als Vlaams Belang weiter und blieb stark. In Spanien traten nach dem Batasuna-Verbot zeitweise Ersatzlisten an. In Deutschland wurde nach dem KPD-Verbot von 1956 später die DKP gegründet, eine erkennbare Nachfolgerin, die in der Praxis geduldet wurde. Weil Ersatzorganisationen in Deutschland ausdrücklich verboten sind, liegt der Startwert unter dem belgischen Fall. <b>Plausibel:</b> 5 bis 60 %. Die unsicherste Annahme im Modell.</p></details>
 
     <h3>3. Wohin geht der Rest?</h3>
     <p class="note" id="rest_t"></p>
@@ -150,9 +151,9 @@ button:focus-visible,input:focus-visible,select:focus-visible,summary:focus-visi
     <div id="weights"></div>
 
     <h3>4. Reagieren auch andere Wähler?</h3>
-    <div class="sl"><label for="sol">Zusätzlicher Zulauf zur Nachfolgepartei aus anderen Parteien <output id="sol_o"></output></label><input type="range" id="sol" min="0" max="5" step="0.5" value="0"></div>
+    <div class="sl"><label for="sol">Zusätzlicher Zulauf zur Auffangpartei aus anderen Parteien <output id="sol_o"></output></label><input type="range" id="sol" min="0" max="5" step="0.5" value="0"></div>
     <details><summary>Was heißt das? <span class="ev w">Schätzung</span></summary>
-      <p>Ein Verbot kann Menschen, die bisher nicht AfD gewählt haben, aus Protest zur Nachfolgepartei treiben. Der Startwert 0 heißt: Alle anderen bleiben bei ihrer Partei. Belastbare Daten gibt es nicht.</p></details>
+      <p>Ein Verbot kann Menschen, die bisher nicht AfD gewählt haben, aus Protest zur Auffangpartei treiben. Der Startwert 0 heißt: Alle anderen bleiben bei ihrer Partei. Belastbare Daten gibt es nicht.</p></details>
 
     <h3>5. Wie sicher sind wir?</h3>
     <select id="unc" aria-label="Unsicherheit der Annahmen">
@@ -185,13 +186,13 @@ button:focus-visible,input:focus-visible,select:focus-visible,summary:focus-visi
 </style>
 <section class="sec wrap" id="karte">
   <h2>Szenario-Karte: Wo kippen die Mehrheiten?</h2>
-  <p>Jedes Feld ist ein Szenario. Nach rechts gehen mehr frühere AfD-Wähler nicht wählen, nach oben wählen mehr eine Nachfolgepartei. Die Farbe zeigt, wie viele Parteien der Mitte für eine Mehrheit nötig wären. Ein Punkt heißt: Die Nachfolgepartei sitzt im Bundestag. Tippe auf ein Feld, um dieses Szenario oben einzustellen.</p>
+  <p>Jedes Feld ist ein Szenario. Nach rechts gehen mehr frühere AfD-Wähler nicht wählen, nach oben wählen mehr eine Auffangpartei. Die Farbe zeigt, wie viele Parteien der Mitte für eine Mehrheit nötig wären. Ein Punkt heißt: Die Auffangpartei sitzt im Bundestag. Tippe auf ein Feld, um dieses Szenario oben einzustellen.</p>
   <div class="map" id="map"></div>
   <div class="lg" style="margin-top:10px">
     <span><i class="c1"></i>Union und SPD reichen</span>
     <span><i class="c2"></i>Union, Grüne und SPD nötig</span>
     <span><i class="c3"></i>Auch Union, Grüne und SPD reichen nicht</span>
-    <span><i style="background:var(--ink);border-radius:50%"></i>Nachfolgepartei im Bundestag</span>
+    <span><i style="background:var(--ink);border-radius:50%"></i>Auffangpartei im Bundestag</span>
   </div>
   <p class="note">Die Karte rechnet ohne Zufall mit den übrigen Einstellungen. Die Verteilung des Rests (Annahme 3) bleibt gleich. Das Feld mit dem orangefarbenen Rand ist das aktuell eingestellte Szenario (auf 10 gerundet).</p>
 </section>
@@ -243,9 +244,9 @@ td:first-child{font-weight:600}
   <h2>Alle Annahmen auf einen Blick</h2>
   <p>Das Gedankenexperiment läuft in drei Schritten ab. Danach folgen alle Annahmen, auch die, die man nicht verstellen kann.</p>
   <div class="steps">
-    <div class="step"><b>1. Das Gericht verbietet die Partei</b><p>Beantragen können das nur Bundestag, Bundesrat oder Bundesregierung. Die AfD wird aufgelöst. Ersatzorganisationen, die sie unter anderem Namen fortführen, sind ebenfalls verboten.</p></div>
+    <div class="step"><b>1. Das Gericht verbietet die Partei</b><p>Beantragen können das nur Bundestag, Bundesrat oder Bundesregierung. Die AfD wird aufgelöst. Ersatzorganisationen, die sie unter anderem Namen fortführen, sind ebenfalls verboten. Erlaubt bleibt eine gemäßigtere Auffangpartei.</p></div>
     <div class="step"><b>2. Die Mandate fallen weg</b><p>Nach herrschender Meinung verlieren die AfD-Abgeordneten ihre Sitze. Viele Staatsrechtler halten bei so vielen Sitzen eine Neuwahl für nötig.</p></div>
-    <div class="step"><b>3. Die Wähler entscheiden neu</b><p>Gut ein Viertel der Wähler muss sich neu orientieren: nicht wählen, eine neue Partei suchen oder eine bestehende Partei wählen.</p></div>
+    <div class="step"><b>3. Die Wähler entscheiden neu</b><p>Gut ein Viertel der Wähler muss sich neu orientieren: nicht wählen, eine Auffangpartei wählen oder zu einer anderen bestehenden Partei wechseln.</p></div>
   </div>
   <table class="stack">
     <thead><tr><th>Annahme</th><th>Wert im Modell</th><th>Warum</th><th>Wie gut belegt</th></tr></thead>
@@ -254,7 +255,7 @@ td:first-child{font-weight:600}
       <tr><td>Ausgangslage</td><td>Mittelwert von 8 Umfragen, Dez. 2026</td><td>Passt zum Gedankenexperiment einer baldigen Wahl. Umfragen sind keine Wahlergebnisse.</td><td><span class="ev m">teilweise</span></td></tr>
       <tr><td>Umfragefehler</td><td>etwa ±1 bis ±1,7 Prozentpunkte je Partei</td><td>Übliche Abweichung zwischen Umfragen und Wahlergebnis.</td><td><span class="ev s">gut</span></td></tr>
       <tr><td>Nichtwahl</td><td>35 % der AfD-Wähler</td><td>Die Hälfte der AfD-Anhänger nennt keine zweite Partei (KAS). Viele AfD-Wähler waren vorher Nichtwähler (Bertelsmann).</td><td><span class="ev m">teilweise</span></td></tr>
-      <tr><td>Nachfolgepartei</td><td>25 % der AfD-Wähler</td><td>Belgien und Spanien zeigen, dass das vorkommt. In Deutschland sind Ersatzorganisationen verboten.</td><td><span class="ev w">Schätzung</span></td></tr>
+      <tr><td>Auffangpartei</td><td>25 % der AfD-Wähler</td><td>Eine echte Nachfolgepartei wäre verboten, eine gemäßigtere Auffangpartei nicht. Belgien, Spanien und die DKP nach dem KPD-Verbot zeigen, dass so etwas vorkommt.</td><td><span class="ev w">Schätzung</span></td></tr>
       <tr><td>Union als Hauptziel</td><td>45 % des Rests</td><td>Union ist die häufigste zweite Wahl von AfD-Anhängern (KAS). Die Höhe ist geschätzt.</td><td><span class="ev m">teilweise</span></td></tr>
       <tr><td>Übrige Parteien</td><td>Sonstige 18, BSW 12, SPD 10, FDP 8, Linke 5, Grüne 2 (% des Rests)</td><td>Kleine Parteien nehmen Protestwähler auf. BSW überschneidet sich bei Migration und Protest. Ein Teil der AfD-Wähler kam von SPD und FDP. Grüne sind für AfD-Anhänger kaum wählbar.</td><td><span class="ev w">Schätzung</span></td></tr>
       <tr><td>Andere Wähler bleiben</td><td>0 Prozentpunkte Wechsel</td><td>Keine Daten zu Protest- oder Abschreckungseffekten.</td><td><span class="ev w">Schätzung</span></td></tr>
@@ -290,7 +291,8 @@ dt{font-weight:600}dd{margin:2px 0 0;font-size:15px}
     <div><dt>„Wahrscheinlich“, „offen“ …</dt><dd>Sehr wahrscheinlich: in mindestens 9 von 10 Durchgängen. Wahrscheinlich: 6 bis 8 von 10. Offen: 4 bis 6 von 10. Unwahrscheinlich: 1 bis 3 von 10. Sehr unwahrscheinlich: seltener.</dd></div>
     <div><dt>5-%-Hürde</dt><dd>Parteien unter 5 % der gültigen Zweitstimmen bekommen keine Sitze. Ihre Stimmen verfallen, die übrigen Parteien bekommen dadurch anteilig mehr Sitze.</dd></div>
     <div><dt>Sainte-Laguë</dt><dd>Das Rechenverfahren, mit dem die Sitze im Bundestag möglichst genau nach Stimmenanteilen verteilt werden.</dd></div>
-    <div><dt>Ersatzorganisation</dt><dd>Eine Gruppe, die eine verbotene Partei unter anderem Namen fortführt. Nach dem Parteiengesetz ebenfalls verboten.</dd></div>
+    <div><dt>Ersatzorganisation</dt><dd>Eine Gruppe, die die verfassungsfeindlichen Ziele einer verbotenen Partei an ihrer Stelle weiterverfolgt. Nach dem Parteiengesetz ebenfalls verboten.</dd></div>
+    <div><dt>Auffangpartei</dt><dd>Eine neue oder bestehende Partei, die frühere Wähler der verbotenen Partei gewinnt, deren verfassungsfeindliche Ziele aber nicht übernimmt. Sie ist erlaubt.</dd></div>
     <div><dt>Mittleres Ergebnis</dt><dd>Der Wert, über und unter dem jeweils die Hälfte der Durchgänge liegt (Median).</dd></div>
   </dl>
 </section>
@@ -309,6 +311,7 @@ footer a{color:inherit}
    <li><a href="https://www.wahlrecht.de/umfragen/index.htm">wahlrecht.de: Sonntagsfragen aller Institute</a> (Ausgangslage, Stand Mitte Dezember 2026)</li>
    <li><a href="https://www.kas.de/de/einzeltitel/-/content/des-waehlers-herz">Konrad-Adenauer-Stiftung: Des Wählers Herz</a> (Zweitpräferenzen der AfD-Anhänger)</li>
    <li><a href="https://www.bertelsmann-stiftung.de/fileadmin/files/BSt/Publikationen/GrauePublikationen/EINWURF_01_2026_Waehlerwanderung.pdf">Bertelsmann-Stiftung: Wohin des Weges? Wählerwanderungen bei der Bundestagswahl 2025</a></li>
+   <li><a href="https://www.gesetze-im-internet.de/partg/__33.html">§ 33 Parteiengesetz: Verbot von Ersatzorganisationen</a></li>
    <li><a href="https://doi.org/10.1561/100.00018119">Arenas (2021): Party Bans: Deterrence or Backlash? Evidence from the Basque Country</a></li>
    <li><a href="https://www.beck-aktuell.de/heute-im-recht/rechtspolitik-gesetzgebung/interview-afd-verbot-neuwahlen-misstrauensvotum-bundestag-mehrheit-2025-07-24">beck-aktuell: Interview mit Markus Thiel zu Mandatsverlust und Neuwahlen</a></li>
    <li><a href="https://www.gesis.org/gles">GLES bei GESIS</a>: Mit diesen Daten ließen sich die geschätzten Gewichte durch gemessene ersetzen.</li>
@@ -329,7 +332,7 @@ const P=[
  {k:'sonst',n:'Sonstige',s:'kleine Parteien',c:'#9aa5b1',w:18,why:'Freie Wähler, kleine Rechtsparteien'}
 ];
 const AFD={k:'afd',n:'AfD',c:'#009ee0'};
-const NF={k:'nf',n:'Nachfolgepartei',c:'#5b6f86'};
+const NF={k:'nf',n:'Auffangpartei',c:'#5b6f86'};
 const BASES=[
  {id:'mean',n:'Mittelwert 8 Institute',v:{afd:28,union:20.1,spd:13.8,gruene:15.5,linke:10.3,bsw:3.1,fdp:3.4,sonst:5.8}},
  {id:'low',n:'AfD niedrig (Allensbach)',v:{afd:26,union:22,spd:15,gruene:15.5,linke:10,bsw:3,fdp:3.5,sonst:5}},
@@ -337,11 +340,11 @@ const BASES=[
 ];
 const W0={union:45,spd:10,gruene:2,linke:5,bsw:12,fdp:8,sonst:18};
 const PRE=[
- {id:'mid',n:'Startwerte',nv:35,nf:25,sol:0,w:W0,d:'Ein guter Teil bleibt zu Hause, eine Nachfolgepartei hat es schwer, aber nicht aussichtslos. Der Rest geht vor allem zur Union. Gestützt auf die KAS-Zweitpräferenzen, ansonsten geschätzt.'},
- {id:'her',n:'Zurück zur Herkunft',nv:40,nf:19,sol:0,w:{union:29,spd:22,gruene:5,linke:5,bsw:0,fdp:20,sonst:19},d:'Auf Basis der Bertelsmann-Daten zur Wahl 2025: Wer neu zur AfD kam, geht dorthin zurück, wo er herkam, frühere Nichtwähler also wieder ins Nichtwählen. Der harte Kern (rund 38 %) teilt sich je zur Hälfte auf Nichtwahl und Nachfolgepartei auf. Annahme dabei: Die Zugewinne seit 2025 folgen demselben Muster. Das BSW gab es 2021 noch nicht.'},
- {id:'vb',n:'Nachfolgepartei etabliert sich',nv:20,nf:60,sol:1,w:W0,d:'Wie in Belgien: Eine neue Partei übernimmt Personal und Wählerschaft weitgehend, dazu kommt etwas Zulauf aus Protest gegen das Verbot.'},
- {id:'frag',n:'Rückzug und Zersplitterung',nv:50,nf:10,sol:0,w:{union:30,spd:8,gruene:1,linke:5,bsw:14,fdp:7,sonst:35},d:'Viele bleiben enttäuscht zu Hause, eine starke Nachfolgepartei kommt nicht zustande, der Rest verteilt sich auf viele kleine Parteien.'},
- {id:'mitte',n:'Rückkehr zur Mitte',nv:25,nf:5,sol:0,w:{union:65,spd:12,gruene:2,linke:4,bsw:7,fdp:6,sonst:4},d:'Die meisten wechseln zu Union oder SPD, eine Nachfolgepartei spielt kaum eine Rolle.'}
+ {id:'mid',n:'Startwerte',nv:35,nf:25,sol:0,w:W0,d:'Ein guter Teil bleibt zu Hause, eine Auffangpartei hat es schwer, aber nicht aussichtslos. Der Rest geht vor allem zur Union. Gestützt auf die KAS-Zweitpräferenzen, ansonsten geschätzt.'},
+ {id:'her',n:'Zurück zur Herkunft',nv:40,nf:19,sol:0,w:{union:29,spd:22,gruene:5,linke:5,bsw:0,fdp:20,sonst:19},d:'Auf Basis der Bertelsmann-Daten zur Wahl 2025: Wer neu zur AfD kam, geht dorthin zurück, wo er herkam, frühere Nichtwähler also wieder ins Nichtwählen. Der harte Kern (rund 38 %) teilt sich je zur Hälfte auf Nichtwahl und eine Auffangpartei auf. Annahme dabei: Die Zugewinne seit 2025 folgen demselben Muster. Das BSW gab es 2021 noch nicht.'},
+ {id:'vb',n:'Auffangpartei etabliert sich',nv:20,nf:60,sol:1,w:W0,d:'Eine gemäßigter auftretende Partei übernimmt einen Großteil der Wählerschaft, ähnlich wie in Belgien. Dazu kommt etwas Zulauf aus Protest gegen das Verbot. Rechtlich setzt das voraus, dass sie nicht als verbotene Ersatzorganisation gilt.'},
+ {id:'frag',n:'Rückzug und Zersplitterung',nv:50,nf:10,sol:0,w:{union:30,spd:8,gruene:1,linke:5,bsw:14,fdp:7,sonst:35},d:'Viele bleiben enttäuscht zu Hause, eine starke Auffangpartei kommt nicht zustande, der Rest verteilt sich auf viele kleine Parteien.'},
+ {id:'mitte',n:'Rückkehr zur Mitte',nv:25,nf:5,sol:0,w:{union:65,spd:12,gruene:2,linke:4,bsw:7,fdp:6,sonst:4},d:'Die meisten wechseln zu Union oder SPD, eine Auffangpartei spielt kaum eine Rolle.'}
 ];
 const COAL=[{m:['union','spd']},{m:['union','gruene']},{m:['union','spd','gruene']},{m:['spd','gruene','linke']},{m:['union','nf']}];
 const $=i=>document.getElementById(i);
@@ -384,7 +387,7 @@ function run(){
  let nv=S.nv,nf=S.nf;if(nv+nf>100)nf=100-nv;
  const rest=100-nv-nf;
  $('nv_o').textContent=nv+' %';$('nf_o').textContent=nf+' %';$('sol_o').textContent=de(S.sol)+' Pp.';
- $('rest_t').innerHTML=S.nv+S.nf>100?'<span class="warn">Nichtwahl und Nachfolgepartei ergeben zusammen mehr als 100 %. Der Anteil der Nachfolgepartei wird gekürzt.</span>':`Bleiben <b>${rest} %</b> der AfD-Wähler, die eine bestehende Partei wählen. So teilen sie sich auf:`;
+ $('rest_t').innerHTML=S.nv+S.nf>100?'<span class="warn">Nichtwahl und Auffangpartei ergeben zusammen mehr als 100 %. Der Anteil der Auffangpartei wird gekürzt.</span>':`Bleiben <b>${rest} %</b> der AfD-Wähler, die eine bestehende Partei wählen. So teilen sie sich auf:`;
  const wsum=P.reduce((s,p)=>s+S.w[p.k],0)||1;
  P.forEach(p=>$('w_'+p.k+'_o').textContent=Math.round(S.w[p.k]/wsum*100)+' %');
  const bs=KB.reduce((s,k)=>s+S.b[k],0)||1;
@@ -423,22 +426,22 @@ function run(){
 
  /* Wenn-dann */
  const top=P.map((p,i)=>[p.k,cnt[2+i]]).sort((a,b)=>b[1]-a[1])[0];
- const art=k=>k==='union'?'die Union':k==='sonst'?'kleine Parteien':k==='nf'?'die Nachfolgepartei':'die '+nm(k);
+ const art=k=>k==='union'?'die Union':k==='sonst'?'kleine Parteien':k==='nf'?'die Auffangpartei':'die '+nm(k);
  const first=order[0];
  const under=keys.filter(k=>k!=='nf'&&k!=='sonst'&&pin[k]>0.1&&pin[k]<0.9);
  $('story').innerHTML=[
-  `<b>Wenn</b> von 100 heutigen AfD-Wählern ${cnt[0]} nicht wählen, ${cnt[1]} eine Nachfolgepartei wählen und ${100-cnt[0]-cnt[1]} eine bestehende Partei, die meisten davon ${art(top[0])},`,
-  `<b>dann</b> sinkt die Wahlbeteiligung um etwa ${de(loss)} Prozentpunkte. Stärkste Kraft wäre ${art(first)} mit rund ${Math.round(med[first])} %. Die Nachfolgepartei käme auf etwa ${Math.round(med.nf)} %; dass sie in den Bundestag einzieht, ist <b>${word(pin.nf)[0]}</b>.`,
+  `<b>Wenn</b> von 100 heutigen AfD-Wählern ${cnt[0]} nicht wählen, ${cnt[1]} eine Auffangpartei wählen und ${100-cnt[0]-cnt[1]} eine bestehende Partei, die meisten davon ${art(top[0])},`,
+  `<b>dann</b> sinkt die Wahlbeteiligung um etwa ${de(loss)} Prozentpunkte. Stärkste Kraft wäre ${art(first)} mit rund ${Math.round(med[first])} %. Die Auffangpartei käme auf etwa ${Math.round(med.nf)} %; dass sie in den Bundestag einzieht, ist <b>${word(pin.nf)[0]}</b>.`,
   `Eine Mehrheit für ${cn(COAL[0].m,1)} allein wäre <b>${word(cw[0]/N)[0]}</b>, für ${cn(COAL[2].m,1)} zusammen <b>${word(cw[2]/N)[0]}</b>.`+(under.length?` Ob ${under.map(nm).join(' und ')} über 5 % ${under.length>1?'kommen':'kommt'}, ist offen und verschiebt die Mehrheiten spürbar.`:'')
  ].map(x=>`<p>${x}</p>`).join('');
 
  /* Faustregel */
  const validNow=100-A*nv/100;
  const need=Math.max(0,Math.min(100,(5*validNow-100*S.sol)/A));
- $('rule').innerHTML=`<b>Faustregel: Ab etwa ${Math.round(need)} von 100 AfD-Wählern sitzt eine Nachfolgepartei im Bundestag.</b><p>Das gilt bei der eingestellten Nichtwahl${S.sol>0?' und dem Zulauf aus anderen Parteien':''} und einer AfD von ${de(A)} %. Eingestellt sind gerade ${nf} von 100. Deshalb hängen die Mehrheiten so stark an dieser einen Annahme.</p>`;
+ $('rule').innerHTML=`<b>Faustregel: Ab etwa ${Math.round(need)} von 100 AfD-Wählern sitzt eine Auffangpartei im Bundestag.</b><p>Das gilt bei der eingestellten Nichtwahl${S.sol>0?' und dem Zulauf aus anderen Parteien':''} und einer AfD von ${de(A)} %. Eingestellt sind gerade ${nf} von 100. Deshalb hängen die Mehrheiten so stark an dieser einen Annahme.</p>`;
 
  /* Mehrheiten in Worten */
- $('maj').innerHTML=COAL.map((c,j)=>{const p=cw[j]/N,[w,cl]=word(p);return `<div class="mj"><span>${cn(c.m)}</span><em class="${cl}">${w}</em><small>in ${Math.round(p*10)} von 10 Durchgängen${c.m.includes('nf')?' · zeigt nur das Gewicht der Nachfolgepartei':''}</small></div>`}).join('');
+ $('maj').innerHTML=COAL.map((c,j)=>{const p=cw[j]/N,[w,cl]=word(p);return `<div class="mj"><span>${cn(c.m)}</span><em class="${cl}">${w}</em><small>in ${Math.round(p*10)} von 10 Durchgängen${c.m.includes('nf')?' · zeigt nur das Gewicht der Auffangpartei':''}</small></div>`}).join('');
 
  /* Zahlen */
  const max=Math.max(40,...keys.map(k=>q(sh[k],.9)))*1.05;
@@ -462,13 +465,13 @@ function run(){
    const v=shareFor(S,bs,x,y,wsum),s=sl(v),seat=m=>m.reduce((t,k)=>t+(s[k]||0),0);
    const c=seat(['union','spd'])>=316?'c1':seat(['union','spd','gruene'])>=316?'c2':'c3';
    const cur=Math.round(nv/10)*10===x&&Math.round(nf/10)*10===y;
-   mh+=`<button type="button" class="${c}${cur?' cur':''}" data-x="${x}" data-y="${y}" aria-label="Nichtwahl ${x} %, Nachfolgepartei ${y} %">${v.nf>=5?'<span class="nfd"></span>':''}</button>`;
+   mh+=`<button type="button" class="${c}${cur?' cur':''}" data-x="${x}" data-y="${y}" aria-label="Nichtwahl ${x} %, Auffangpartei ${y} %">${v.nf>=5?'<span class="nfd"></span>':''}</button>`;
   }
  }
  mh+='<div></div>'+steps.map(x=>`<div class="ax">${x} %</div>`).join('');
  $('map').innerHTML=mh;
  $('map').insertAdjacentHTML('beforeend','<div></div><div class="ax" style="grid-column:2/-1">Anteil, der nicht wählt →</div>');
- $('map').insertAdjacentHTML('afterbegin','<div class="ax" style="grid-column:1/-1;justify-content:start;place-items:start">↑ Anteil, der eine Nachfolgepartei wählt</div>');
+ $('map').insertAdjacentHTML('afterbegin','<div class="ax" style="grid-column:1/-1;justify-content:start;place-items:start">↑ Anteil, der eine Auffangpartei wählt</div>');
 
  let act=null;
  document.querySelectorAll('#presets button').forEach(btn=>{const p=PRE.find(x=>x.id===btn.dataset.p);const on=p.nv===S.nv&&p.nf===S.nf&&p.sol===S.sol&&P.every(x=>p.w[x.k]===S.w[x.k]);btn.classList.toggle('on',on);if(on)act=p});
