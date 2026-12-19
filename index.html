@@ -1,0 +1,490 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Was wäre, wenn die AfD vor der nächsten Wahl verboten würde?</title>
+<meta name="claude:search" content="Allgemein verständlicher Wenn-dann-Rechner zu einem Gedankenexperiment: Die AfD wird vor der nächsten Bundestagswahl verboten. Man wählt Szenarien oder stellt ein, wie viele frühere AfD-Wähler nicht wählen, eine Nachfolgepartei wählen oder zu anderen Parteien wechseln; die Seite zeigt 100 Wähler als Kästchen, einen Erklärtext, eine Szenario-Karte und mögliche Mehrheiten in Worten. Dazu Annahmen-Tabelle mit Belegstärke, Grenzen des Modells, Glossar und Quellen.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Outfit:wght@500;600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#0b1726);--ink:light-dark(#10223a,#e8eef6);--mute:light-dark(#4d5f75,#a3b3c6);--sky:light-dark(#4fb3e8,#1d4f73);--panel:light-dark(#f2f7fb,#12233a);--line:light-dark(#d6e2ec,#24384f);--acc:#ff7a1a}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Inter,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:Outfit,Inter,sans-serif;font-weight:600;line-height:1.1;margin:0}
+.sec h2{font-size:clamp(24px,3vw,32px);margin-bottom:10px}
+p{max-width:72ch}
+.wrap{max-width:1240px;margin:0 auto;padding:0 20px}
+.note{font-size:13px;color:var(--mute)}
+pre,.scroll{overflow-x:auto}.scroll a{flex:none}html{scroll-padding-top:72px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+<script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
+</head>
+<body>
+
+<style>
+header{background:var(--sky);color:light-dark(#10223a,#f2f7fb);padding:28px 0 26px}
+header h1{font-size:clamp(28px,4.4vw,46px);max-width:920px}
+header p{margin:12px 0 0;font-size:17px}
+.gx{background:light-dark(rgba(255,255,255,.78),rgba(0,0,0,.28));border-radius:14px;padding:14px 18px;margin-top:18px;max-width:900px}
+.gx b{font:600 18px/1.3 Outfit,sans-serif;display:block;margin-bottom:4px}
+.gx p{margin:0;font-size:16px}
+.stand{font-size:13px;margin-top:12px;opacity:.85}
+nav.scroll{display:flex;gap:6px;padding:10px 0;border-bottom:1px solid var(--line);white-space:nowrap}
+nav a{color:var(--ink);text-decoration:none;font-size:14px;padding:10px 12px;border-radius:8px;background:var(--panel)}
+nav a:hover{background:var(--line)}
+@media(min-width:900px){nav.scroll{position:sticky;top:0;background:var(--bg);z-index:5}}
+</style>
+<header>
+  <div class="wrap">
+    <h1>Was wäre, wenn die AfD vor der nächsten Bundestagswahl verboten würde?</h1>
+    <p>Gut ein Viertel der Wähler müsste sich neu entscheiden. Dieser Rechner zeigt, was dann mit den Mehrheiten im Bundestag passieren könnte, und legt jede Annahme offen.</p>
+    <div class="gx">
+      <b>Das Gedankenexperiment</b>
+      <p>Wir nehmen an: Das Bundesverfassungsgericht verbietet die AfD noch vor der Bundestagswahl 2029, und dann wird bei den heutigen Kräfteverhältnissen gewählt. Das ist unwahrscheinlich, denn bisher wird ein Verbotsantrag erst geprüft, und das letzte Parteiverbotsverfahren (NPD) dauerte rund drei Jahre. Alles auf dieser Seite ist deshalb eine Wenn-dann-Rechnung, keine Vorhersage.</p>
+    </div>
+    <p class="stand">Stand: 19. Dezember 2026 · Unabhängiges Szenario-Modell, keine Prognose und keine Wahlempfehlung.</p>
+  </div>
+</header>
+<nav class="scroll wrap" aria-label="Abschnitte"><a href="#ergebnis">Ergebnis</a><a href="#karte">Szenario-Karte</a><a href="#einstellen">Annahmen einstellen</a><a href="#annahmen">Alle Annahmen</a><a href="#grenzen">Grenzen</a><a href="#glossar">Begriffe</a><a href="#quellen">Quellen</a></nav>
+
+<style>
+.sec{padding:30px 0 8px}
+.grid{display:grid;grid-template-columns:minmax(0,1fr);gap:28px;align-items:start}
+@media(min-width:960px){.grid{grid-template-columns:minmax(0,390px) minmax(0,1fr)}.ctrl{grid-column:1;grid-row:1;position:sticky;top:64px;max-height:calc(100vh - 80px);overflow:auto}.out{grid-column:2;grid-row:1}}
+.presets{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,190px),1fr));gap:8px;margin:10px 0 6px}
+button{font:500 14px Inter,sans-serif;min-height:44px;padding:8px 10px;border-radius:10px;border:1px solid var(--line);background:var(--bg);color:var(--ink);cursor:pointer;text-align:left}
+button:hover{border-color:var(--sky)}button.on{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+button:focus-visible,input:focus-visible,select:focus-visible,summary:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
+.pdesc{font-size:15px;background:var(--panel);border-radius:10px;padding:10px 12px;margin:6px 0 0}
+.out h3{font-size:21px;margin:26px 0 6px}
+.dots{display:grid;grid-template-columns:repeat(20,minmax(0,1fr));gap:4px;margin:10px 0}
+.dots i{aspect-ratio:1;border-radius:3px;display:block}
+.dots i.nv{background:transparent;border:2px solid var(--mute)}
+.lg{display:flex;flex-wrap:wrap;gap:6px 14px;font-size:13px}
+.lg i{display:inline-block;width:11px;height:11px;border-radius:3px;margin-right:5px;vertical-align:-1px}
+.lg i.nv{border:2px solid var(--mute)}
+.story{background:var(--panel);border-left:5px solid var(--acc);border-radius:10px;padding:14px 16px;font-size:16px}
+.story p{margin:0 0 8px}.story p:last-child{margin:0}
+.rule{border:2px solid var(--acc);border-radius:12px;padding:12px 16px;margin-top:14px}
+.rule b{font:600 18px/1.3 Outfit,sans-serif}
+.rule p{margin:4px 0 0}
+.maj{display:grid;gap:8px;margin-top:8px}
+.mj{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:4px 12px;align-items:center;padding:10px 12px;background:var(--panel);border-radius:10px}
+.mj span{font-weight:600}
+.mj em{font-style:normal;font-weight:600;font-size:14px;padding:4px 10px;border-radius:99px;white-space:nowrap}
+.mj small{grid-column:1/-1;color:var(--mute);font-size:13px}
+.v5{background:#1f7a4d;color:#fff}.v4{background:#5fae7f;color:#0b1726}.v3{background:#e6a100;color:#10223a}.v2{background:#e98a6e;color:#10223a}.v1{background:#c8463a;color:#fff}
+</style>
+<section class="sec wrap" id="ergebnis">
+ <div class="grid">
+  <div class="out">
+    <h2>Ergebnis</h2>
+    <p>Wähle ein Szenario. Unter „Annahmen einstellen“ kannst du alles selbst verändern.</p>
+    <div class="presets" id="presets"></div>
+    <p class="pdesc" id="pdesc"></p>
+
+    <h3>100 heutige AfD-Wähler: wohin gehen sie?</h3>
+    <p class="note">Jedes Kästchen ist ein Wähler. Leere Kästchen gehen nicht wählen.</p>
+    <div class="dots" id="dots"></div>
+    <div class="lg" id="dlg"></div>
+
+    <h3>Wenn das so käme, dann …</h3>
+    <div class="story" id="story"></div>
+    <div class="rule" id="rule"></div>
+
+    <h3>Welche Mehrheiten wären dann möglich?</h3>
+    <p class="note">Rein rechnerisch: mindestens 316 von 630 Sitzen. Ob Parteien zusammenarbeiten wollen, ist eine politische Frage, die der Rechner nicht beantwortet. Die Zeile mit der Nachfolgepartei zeigt nur, wie viel Gewicht sie hätte. Die Parteien stehen jeweils in der Reihenfolge ihres Stimmenanteils.</p>
+    <div class="maj" id="maj"></div>
+  </div>
+
+  <div class="ctrl" id="einstellen">
+   <style>
+   .box{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:18px}
+   .box h2{font-size:24px;margin-bottom:4px}
+   .box h3{font-size:18px;margin:22px 0 4px}
+   .sl{margin:10px 0 2px}
+   .sl label{font-size:15px;font-weight:600;display:flex;justify-content:space-between;gap:8px}
+   .sl output{font-variant-numeric:tabular-nums;color:var(--acc)}
+   input[type=range]{width:100%;height:30px;accent-color:var(--acc)}
+   details{font-size:14px;background:var(--bg);border-radius:10px;padding:8px 12px;margin:2px 0 8px}
+   summary{cursor:pointer;font-weight:500;min-height:28px}
+   details p{margin:6px 0}
+   .ev{display:inline-block;font-size:12px;font-weight:600;padding:2px 8px;border-radius:99px;margin-left:4px;white-space:nowrap}
+   .ev.s{background:#1f7a4d;color:#fff}.ev.m{background:#e6a100;color:#10223a}.ev.w{background:#c8463a;color:#fff}
+   .wrow{display:grid;grid-template-columns:minmax(0,1fr) 52px;gap:0 10px;align-items:center}
+   .wrow label{font-size:14px;font-weight:500}
+   .wrow output{font-size:14px;text-align:right;font-variant-numeric:tabular-nums}
+   .wrow input{grid-column:1/-1;height:26px}
+   .wrow small{grid-column:1/-1;font-size:13px;color:var(--mute);margin:-2px 0 6px}
+   .base{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px 14px}
+   .base label{display:flex;justify-content:space-between;align-items:center;gap:8px;font-size:14px}
+   .base input,select{width:74px;font:16px Inter,sans-serif;padding:6px 8px;border-radius:8px;border:1px solid var(--line);background:var(--bg);color:var(--ink);text-align:right}
+   select{width:100%;text-align:left;min-height:44px}
+   .bp{display:flex;flex-wrap:wrap;gap:6px;margin:6px 0 10px}
+   .bp button{font-size:13px;min-height:40px}
+   .warn{color:var(--acc);font-weight:600}
+   </style>
+   <div class="box">
+    <h2>Annahmen einstellen</h2>
+    <p class="note">Die Marke zeigt, wie gut ein Wert belegt ist: <span class="ev s">gut belegt</span> <span class="ev m">teilweise</span> <span class="ev w">Schätzung</span></p>
+
+    <h3>1. Wie viele gehen nicht mehr wählen?</h3>
+    <div class="sl"><label for="nv">Anteil der AfD-Wähler, die nicht wählen <output id="nv_o"></output></label><input type="range" id="nv" min="0" max="80" step="1" value="35"></div>
+    <details><summary>Was heißt das? <span class="ev m">teilweise</span></summary>
+      <p>Wer keine andere Partei für wählbar hält, bleibt womöglich zu Hause. Nebeneffekt: Weil weniger Stimmen abgegeben werden, wächst der Anteil aller anderen Parteien, auch ohne neue Wähler.</p>
+      <p><b>Grundlage:</b> In einer Studie der Konrad-Adenauer-Stiftung konnte sich die Hälfte der AfD-Anhänger keine zweite Partei vorstellen. Laut Bertelsmann-Stiftung kam ein großer Teil der neuen AfD-Wähler 2025 aus dem Lager der Nichtwähler. <b>Plausibel:</b> 20 bis 50 %.</p></details>
+
+    <h3>2. Entsteht eine Nachfolgepartei?</h3>
+    <div class="sl"><label for="nf">Anteil der AfD-Wähler, die eine neue Partei wählen <output id="nf_o"></output></label><input type="range" id="nf" min="0" max="80" step="1" value="25"></div>
+    <details><summary>Was heißt das? <span class="ev w">Schätzung</span></summary>
+      <p>Gemeint ist eine neue Partei mit ähnlicher Ausrichtung, die rechtlich keine verbotene Ersatzorganisation ist. Ob sie zugelassen würde, entscheiden Behörden und Gerichte.</p>
+      <p><b>Grundlage:</b> In Belgien machte der 2004 verurteilte Vlaams Blok als Vlaams Belang weiter und blieb stark. In Spanien traten nach dem Batasuna-Verbot zeitweise Ersatzlisten an. In Deutschland sind Ersatzorganisationen ausdrücklich verboten, deshalb liegt der Startwert niedriger. <b>Plausibel:</b> 5 bis 60 %. Die unsicherste Annahme im Modell.</p></details>
+
+    <h3>3. Wohin geht der Rest?</h3>
+    <p class="note" id="rest_t"></p>
+    <details><summary>Was heißt das? <span class="ev m">teilweise</span></summary>
+      <p>Die Regler sind relative Gewichte, der Rechner rechnet sie auf 100 % um. Belegt ist die Richtung: Bei AfD-Anhängern mit zweiter Wahl liegt die Union vorn (KAS). Das Szenario „Zurück zur Herkunft“ nutzt Bertelsmann-Daten dazu, von welchen Parteien die AfD-Wähler 2025 kamen.</p></details>
+    <div id="weights"></div>
+
+    <h3>4. Reagieren auch andere Wähler?</h3>
+    <div class="sl"><label for="sol">Zusätzlicher Zulauf zur Nachfolgepartei aus anderen Parteien <output id="sol_o"></output></label><input type="range" id="sol" min="0" max="5" step="0.5" value="0"></div>
+    <details><summary>Was heißt das? <span class="ev w">Schätzung</span></summary>
+      <p>Ein Verbot kann Menschen, die bisher nicht AfD gewählt haben, aus Protest zur Nachfolgepartei treiben. Der Startwert 0 heißt: Alle anderen bleiben bei ihrer Partei. Belastbare Daten gibt es nicht.</p></details>
+
+    <h3>5. Wie sicher sind wir?</h3>
+    <select id="unc" aria-label="Unsicherheit der Annahmen">
+      <option value="300">gering: die Annahmen treffen ziemlich genau zu</option>
+      <option value="60" selected>mittel: deutliche Abweichungen möglich</option>
+      <option value="15">hoch: fast alles ist offen</option>
+    </select>
+    <details><summary>Was heißt das?</summary>
+      <p>Der Rechner spielt die Wahl 2.500-mal durch und lässt die Werte jedes Mal etwas zufällig abweichen, wie die Wirklichkeit von jeder Annahme abweicht. Aus den Durchgängen ergeben sich die Einschätzungen wie „wahrscheinlich“ oder „offen“.</p></details>
+
+    <h3>6. Ausgangslage heute</h3>
+    <div class="bp" id="bpre"></div>
+    <div class="base" id="base"></div>
+    <p class="note" id="bsum"></p>
+    <details><summary>Woher kommen die Zahlen? <span class="ev m">teilweise</span></summary>
+      <p>Startwert ist der Mittelwert der jüngsten Umfragen von acht Instituten (Stand Mitte Dezember 2026, Quelle wahlrecht.de). Die AfD liegt dort zwischen 26 und 29 %. Das BSW weisen nur vier Institute aus. Umfragen weichen typischerweise um ein bis drei Prozentpunkte vom Wahlergebnis ab.</p></details>
+   </div>
+  </div>
+ </div>
+</section>
+
+<style>
+.map{display:grid;grid-template-columns:44px repeat(7,minmax(0,1fr));gap:4px;max-width:620px;margin-top:10px}
+.map button{min-height:44px;aspect-ratio:1.4;padding:0;border:2px solid transparent;border-radius:6px;display:grid;place-items:center;font-size:12px}
+.map button.cur{border-color:var(--acc);box-shadow:0 0 0 2px var(--acc)}
+.map button:disabled{background:var(--panel);cursor:default;opacity:.5}
+.map .ax{font-size:12px;color:var(--mute);display:grid;place-items:center;text-align:center}
+.map .nfd{width:9px;height:9px;border-radius:50%;background:light-dark(#10223a,#0b1726);display:block}
+.c1{background:#7cc6ef}.c2{background:#2f7fb8;color:#fff}.c3{background:#173b63;color:#fff}
+</style>
+<section class="sec wrap" id="karte">
+  <h2>Szenario-Karte: Wo kippen die Mehrheiten?</h2>
+  <p>Jedes Feld ist ein Szenario. Nach rechts gehen mehr frühere AfD-Wähler nicht wählen, nach oben wählen mehr eine Nachfolgepartei. Die Farbe zeigt, wie viele Parteien der Mitte für eine Mehrheit nötig wären. Ein Punkt heißt: Die Nachfolgepartei sitzt im Bundestag. Tippe auf ein Feld, um dieses Szenario oben einzustellen.</p>
+  <div class="map" id="map"></div>
+  <div class="lg" style="margin-top:10px">
+    <span><i class="c1"></i>Union und SPD reichen</span>
+    <span><i class="c2"></i>Union, Grüne und SPD nötig</span>
+    <span><i class="c3"></i>Auch Union, Grüne und SPD reichen nicht</span>
+    <span><i style="background:var(--ink);border-radius:50%"></i>Nachfolgepartei im Bundestag</span>
+  </div>
+  <p class="note">Die Karte rechnet ohne Zufall mit den übrigen Einstellungen. Die Verteilung des Rests (Annahme 3) bleibt gleich. Das Feld mit dem orangefarbenen Rand ist das aktuell eingestellte Szenario (auf 10 gerundet).</p>
+</section>
+
+<style>
+.row{display:grid;grid-template-columns:118px minmax(0,1fr) 128px;gap:10px;align-items:center;padding:7px 0;border-bottom:1px solid var(--line)}
+.row .nm{font-weight:600;font-size:15px}
+.track{position:relative;height:22px;background:var(--panel);border-radius:6px}
+.fill{position:absolute;left:0;top:0;bottom:0;border-radius:6px}
+.ci{position:absolute;top:9px;height:4px;background:var(--ink);opacity:.6;border-radius:2px}
+.thr{position:absolute;top:-3px;bottom:-3px;width:2px;background:var(--acc)}
+.val{font-size:14px;text-align:right;font-variant-numeric:tabular-nums}
+.val small{display:block;color:var(--mute);font-size:13px}
+@media(max-width:520px){.row{grid-template-columns:86px minmax(0,1fr) 96px}}
+.seats{display:flex;height:46px;border-radius:8px;overflow:hidden;margin:6px 0}
+.seats div{height:100%}
+.cmp{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));gap:4px 18px}
+details.big{background:var(--panel);border-radius:14px;padding:14px 18px;font-size:16px}
+details.big summary{font:600 19px/1.3 Outfit,sans-serif;min-height:32px}
+</style>
+<section class="sec wrap">
+  <details class="big"><summary>Genaue Zahlen für Zahlenfreunde</summary>
+    <h3 style="font-size:19px;margin:16px 0 4px">Stimmenanteile</h3>
+    <p class="note">Balken: mittleres Ergebnis aller Durchgänge. Dunkle Linie: Spanne, in der 8 von 10 Durchgängen landen. Orange Linie: 5-%-Hürde.</p>
+    <div id="bars"></div>
+    <h3 style="font-size:19px;margin:18px 0 4px">Sitze im Bundestag (630)</h3>
+    <div class="cmp">
+      <div><p class="note" style="margin:0">Heute, mit AfD (laut Umfrage)</p><div class="seats" id="s0"></div></div>
+      <div><p class="note" style="margin:0">Nach dem Verbot (mittleres Ergebnis)</p><div class="seats" id="s1"></div></div>
+    </div>
+    <div class="lg" id="lg"></div>
+    <h3 style="font-size:19px;margin:18px 0 4px">Mehrheiten in Prozent der Durchgänge</h3>
+    <div id="coalnum"></div>
+  </details>
+</section>
+
+<style>
+table{width:100%;border-collapse:collapse;font-size:15px;margin-top:12px}
+th,td{text-align:left;vertical-align:top;padding:10px;border-bottom:1px solid var(--line)}
+th{font:600 14px Inter,sans-serif;color:var(--mute)}
+td:first-child{font-weight:600}
+@media(max-width:600px){table{font-size:14px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:8em;text-align:start}.stack td::before{content:attr(data-l);float:inline-start;width:7.5em;margin-inline-start:-8em;white-space:normal;color:var(--mute);font-weight:500}.stack td:empty{display:none}}
+.steps{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));gap:14px;margin-top:14px}
+.step{background:var(--panel);border-radius:14px;padding:16px 18px;border-top:4px solid var(--sky)}
+.step b{font:600 19px/1.2 Outfit,sans-serif;display:block;margin-bottom:6px}
+.step p{margin:0;font-size:15px}
+</style>
+<section class="sec wrap" id="annahmen">
+  <h2>Alle Annahmen auf einen Blick</h2>
+  <p>Das Gedankenexperiment läuft in drei Schritten ab. Danach folgen alle Annahmen, auch die, die man nicht verstellen kann.</p>
+  <div class="steps">
+    <div class="step"><b>1. Das Gericht verbietet die Partei</b><p>Beantragen können das nur Bundestag, Bundesrat oder Bundesregierung. Die AfD wird aufgelöst. Ersatzorganisationen, die sie unter anderem Namen fortführen, sind ebenfalls verboten.</p></div>
+    <div class="step"><b>2. Die Mandate fallen weg</b><p>Nach herrschender Meinung verlieren die AfD-Abgeordneten ihre Sitze. Viele Staatsrechtler halten bei so vielen Sitzen eine Neuwahl für nötig.</p></div>
+    <div class="step"><b>3. Die Wähler entscheiden neu</b><p>Gut ein Viertel der Wähler muss sich neu orientieren: nicht wählen, eine neue Partei suchen oder eine bestehende Partei wählen.</p></div>
+  </div>
+  <table class="stack">
+    <thead><tr><th>Annahme</th><th>Wert im Modell</th><th>Warum</th><th>Wie gut belegt</th></tr></thead>
+    <tbody>
+      <tr><td>Verbot vor der nächsten Wahl</td><td>ja, vor 2029</td><td>Gedankenexperiment. In Wirklichkeit unwahrscheinlich, weil ein Antrag erst geprüft wird und Verfahren Jahre dauern.</td><td><span class="ev w">Annahme</span></td></tr>
+      <tr><td>Ausgangslage</td><td>Mittelwert von 8 Umfragen, Dez. 2026</td><td>Passt zum Gedankenexperiment einer baldigen Wahl. Umfragen sind keine Wahlergebnisse.</td><td><span class="ev m">teilweise</span></td></tr>
+      <tr><td>Umfragefehler</td><td>etwa ±1 bis ±1,7 Prozentpunkte je Partei</td><td>Übliche Abweichung zwischen Umfragen und Wahlergebnis.</td><td><span class="ev s">gut</span></td></tr>
+      <tr><td>Nichtwahl</td><td>35 % der AfD-Wähler</td><td>Die Hälfte der AfD-Anhänger nennt keine zweite Partei (KAS). Viele AfD-Wähler waren vorher Nichtwähler (Bertelsmann).</td><td><span class="ev m">teilweise</span></td></tr>
+      <tr><td>Nachfolgepartei</td><td>25 % der AfD-Wähler</td><td>Belgien und Spanien zeigen, dass das vorkommt. In Deutschland sind Ersatzorganisationen verboten.</td><td><span class="ev w">Schätzung</span></td></tr>
+      <tr><td>Union als Hauptziel</td><td>45 % des Rests</td><td>Union ist die häufigste zweite Wahl von AfD-Anhängern (KAS). Die Höhe ist geschätzt.</td><td><span class="ev m">teilweise</span></td></tr>
+      <tr><td>Übrige Parteien</td><td>Sonstige 18, BSW 12, SPD 10, FDP 8, Linke 5, Grüne 2 (% des Rests)</td><td>Kleine Parteien nehmen Protestwähler auf. BSW überschneidet sich bei Migration und Protest. Ein Teil der AfD-Wähler kam von SPD und FDP. Grüne sind für AfD-Anhänger kaum wählbar.</td><td><span class="ev w">Schätzung</span></td></tr>
+      <tr><td>Andere Wähler bleiben</td><td>0 Prozentpunkte Wechsel</td><td>Keine Daten zu Protest- oder Abschreckungseffekten.</td><td><span class="ev w">Schätzung</span></td></tr>
+      <tr><td>Sitzverteilung</td><td>630 Sitze, Sainte-Laguë, 5-%-Hürde</td><td>Geltendes Bundeswahlrecht, vereinfacht (siehe Grenzen).</td><td><span class="ev s">gut</span></td></tr>
+    </tbody>
+  </table>
+</section>
+
+<style>
+.lim{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:12px 24px;margin-top:10px}
+.lim div{border-top:2px solid var(--line);padding-top:10px}
+.lim b{display:block;font:600 17px/1.25 Outfit,sans-serif;margin-bottom:4px}
+.lim p{margin:0;font-size:15px}
+dl{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:12px 24px;margin:10px 0 0}
+dt{font-weight:600}dd{margin:2px 0 0;font-size:15px}
+</style>
+<section class="sec wrap" id="grenzen">
+  <h2>Was das Modell nicht kann</h2>
+  <div class="lim">
+    <div><b>Es kennt nur eine Wahl</b><p>Beim Batasuna-Verbot in Spanien sank die Unterstützung umso stärker, je länger das Verbot galt. Über mehrere Wahlen kann das Bild anders aussehen.</p></div>
+    <div><b>Gesagt ist nicht gewählt</b><p>Zweitpräferenzen stammen aus Umfragen, in denen niemand wirklich vor der Wahl stand. Echtes Verhalten kann abweichen.</p></div>
+    <div><b>Der Wahlkampf fehlt</b><p>Ob ein Verbot als Schutz der Demokratie oder als Ausschalten der Konkurrenz wahrgenommen wird, hängt von Debatten ab, die sich nicht vorhersagen lassen.</p></div>
+    <div><b>Der Bund ist nicht die Länder</b><p>In Ostdeutschland ist die AfD viel stärker. Dort würde ein Verbot Landtage und Kommunalparlamente weit stärker umwälzen.</p></div>
+    <div><b>Das Wahlrecht ist vereinfacht</b><p>Nicht berücksichtigt: Direktmandate, die Grundmandatsklausel (drei gewonnene Wahlkreise reichen auch unter 5 %) und die Sonderregel für den SSW.</p></div>
+    <div><b>Kein Urteil über das Verbot</b><p>Der Rechner zeigt mögliche Folgen für Mehrheiten. Ob ein Verbot rechtlich geboten oder politisch klug ist, beantwortet er nicht.</p></div>
+  </div>
+</section>
+
+<section class="sec wrap" id="glossar">
+  <h2>Begriffe, kurz erklärt</h2>
+  <dl>
+    <div><dt>Durchgang</dt><dd>Eine durchgespielte Wahl mit leicht zufälligen Werten. Aus 2.500 Durchgängen ergibt sich, was oft und was nur selten passiert.</dd></div>
+    <div><dt>„Wahrscheinlich“, „offen“ …</dt><dd>Sehr wahrscheinlich: in mindestens 9 von 10 Durchgängen. Wahrscheinlich: 6 bis 8 von 10. Offen: 4 bis 6 von 10. Unwahrscheinlich: 1 bis 3 von 10. Sehr unwahrscheinlich: seltener.</dd></div>
+    <div><dt>5-%-Hürde</dt><dd>Parteien unter 5 % der gültigen Zweitstimmen bekommen keine Sitze. Ihre Stimmen verfallen, die übrigen Parteien bekommen dadurch anteilig mehr Sitze.</dd></div>
+    <div><dt>Sainte-Laguë</dt><dd>Das Rechenverfahren, mit dem die Sitze im Bundestag möglichst genau nach Stimmenanteilen verteilt werden.</dd></div>
+    <div><dt>Ersatzorganisation</dt><dd>Eine Gruppe, die eine verbotene Partei unter anderem Namen fortführt. Nach dem Parteiengesetz ebenfalls verboten.</dd></div>
+    <div><dt>Mittleres Ergebnis</dt><dd>Der Wert, über und unter dem jeweils die Hälfte der Durchgänge liegt (Median).</dd></div>
+  </dl>
+</section>
+
+<style>
+footer{background:var(--panel);border-top:1px solid var(--line);margin-top:34px;padding:24px 0 34px}
+footer h2{font-size:22px;margin-bottom:8px}
+footer ul{padding-left:20px;margin:6px 0}
+footer li{margin:4px 0;font-size:15px}
+footer a{color:inherit}
+</style>
+<footer id="quellen">
+ <div class="wrap">
+  <h2>Quellen</h2>
+  <ul>
+   <li><a href="https://www.wahlrecht.de/umfragen/index.htm">wahlrecht.de: Sonntagsfragen aller Institute</a> (Ausgangslage, Stand Mitte Dezember 2026)</li>
+   <li><a href="https://www.kas.de/de/einzeltitel/-/content/des-waehlers-herz">Konrad-Adenauer-Stiftung: Des Wählers Herz</a> (Zweitpräferenzen der AfD-Anhänger)</li>
+   <li><a href="https://www.bertelsmann-stiftung.de/fileadmin/files/BSt/Publikationen/GrauePublikationen/EINWURF_01_2026_Waehlerwanderung.pdf">Bertelsmann-Stiftung: Wohin des Weges? Wählerwanderungen bei der Bundestagswahl 2025</a></li>
+   <li><a href="https://doi.org/10.1561/100.00018119">Arenas (2021): Party Bans: Deterrence or Backlash? Evidence from the Basque Country</a></li>
+   <li><a href="https://www.beck-aktuell.de/heute-im-recht/rechtspolitik-gesetzgebung/interview-afd-verbot-neuwahlen-misstrauensvotum-bundestag-mehrheit-2025-07-24">beck-aktuell: Interview mit Markus Thiel zu Mandatsverlust und Neuwahlen</a></li>
+   <li><a href="https://www.gesis.org/gles">GLES bei GESIS</a>: Mit diesen Daten ließen sich die geschätzten Gewichte durch gemessene ersetzen.</li>
+  </ul>
+  <p class="note">Ein Szenario-Modell zum Durchdenken. Es trifft keine Vorhersage und gibt keine Wahlempfehlung. Stand: 19. Dezember 2026.</p>
+ </div>
+</footer>
+
+<script>
+{
+const P=[
+ {k:'union',n:'CDU/CSU',s:'Union',c:'light-dark(#2f2f2f,#c4ccd6)',w:45,why:'häufigste zweite Wahl von AfD-Anhängern'},
+ {k:'spd',n:'SPD',s:'SPD',c:'#e3000f',w:10,why:'frühere SPD-Wähler, die zurückkehren'},
+ {k:'gruene',n:'Grüne',s:'Grüne',c:'#46962b',w:2,why:'für AfD-Anhänger kaum wählbar'},
+ {k:'linke',n:'Linke',s:'Linke',c:'#be3075',w:5,why:'soziale Themen, vor allem im Osten'},
+ {k:'bsw',n:'BSW',s:'BSW',c:'#8a2d5c',w:12,why:'Überschneidung bei Migration und Protest'},
+ {k:'fdp',n:'FDP',s:'FDP',c:'#e6b800',w:8,why:'wirtschaftsliberale frühere AfD-Wähler'},
+ {k:'sonst',n:'Sonstige',s:'kleine Parteien',c:'#9aa5b1',w:18,why:'Freie Wähler, kleine Rechtsparteien'}
+];
+const AFD={k:'afd',n:'AfD',c:'#009ee0'};
+const NF={k:'nf',n:'Nachfolgepartei',c:'#5b6f86'};
+const BASES=[
+ {id:'mean',n:'Mittelwert 8 Institute',v:{afd:28,union:20.1,spd:13.8,gruene:15.5,linke:10.3,bsw:3.1,fdp:3.4,sonst:5.8}},
+ {id:'low',n:'AfD niedrig (Allensbach)',v:{afd:26,union:22,spd:15,gruene:15.5,linke:10,bsw:3,fdp:3.5,sonst:5}},
+ {id:'high',n:'AfD hoch (INSA)',v:{afd:29,union:19,spd:15.5,gruene:13.5,linke:10,bsw:3.5,fdp:3.5,sonst:6}}
+];
+const W0={union:45,spd:10,gruene:2,linke:5,bsw:12,fdp:8,sonst:18};
+const PRE=[
+ {id:'mid',n:'Startwerte',nv:35,nf:25,sol:0,w:W0,d:'Ein guter Teil bleibt zu Hause, eine Nachfolgepartei hat es schwer, aber nicht aussichtslos. Der Rest geht vor allem zur Union. Gestützt auf die KAS-Zweitpräferenzen, ansonsten geschätzt.'},
+ {id:'her',n:'Zurück zur Herkunft',nv:40,nf:19,sol:0,w:{union:29,spd:22,gruene:5,linke:5,bsw:0,fdp:20,sonst:19},d:'Auf Basis der Bertelsmann-Daten zur Wahl 2025: Wer neu zur AfD kam, geht dorthin zurück, wo er herkam, frühere Nichtwähler also wieder ins Nichtwählen. Der harte Kern (rund 38 %) teilt sich je zur Hälfte auf Nichtwahl und Nachfolgepartei auf. Annahme dabei: Die Zugewinne seit 2025 folgen demselben Muster. Das BSW gab es 2021 noch nicht.'},
+ {id:'vb',n:'Nachfolgepartei etabliert sich',nv:20,nf:60,sol:1,w:W0,d:'Wie in Belgien: Eine neue Partei übernimmt Personal und Wählerschaft weitgehend, dazu kommt etwas Zulauf aus Protest gegen das Verbot.'},
+ {id:'frag',n:'Rückzug und Zersplitterung',nv:50,nf:10,sol:0,w:{union:30,spd:8,gruene:1,linke:5,bsw:14,fdp:7,sonst:35},d:'Viele bleiben enttäuscht zu Hause, eine starke Nachfolgepartei kommt nicht zustande, der Rest verteilt sich auf viele kleine Parteien.'},
+ {id:'mitte',n:'Rückkehr zur Mitte',nv:25,nf:5,sol:0,w:{union:65,spd:12,gruene:2,linke:4,bsw:7,fdp:6,sonst:4},d:'Die meisten wechseln zu Union oder SPD, eine Nachfolgepartei spielt kaum eine Rolle.'}
+];
+const COAL=[{m:['union','spd']},{m:['union','gruene']},{m:['union','spd','gruene']},{m:['spd','gruene','linke']},{m:['union','nf']}];
+const $=i=>document.getElementById(i);
+const col=k=>k==='afd'?AFD.c:k==='nf'?NF.c:P.find(p=>p.k===k).c;
+const nm=k=>k==='afd'?AFD.n:k==='nf'?NF.n:P.find(p=>p.k===k).n;
+const sn=k=>k==='union'?'Union':nm(k);
+const de=(x,d=1)=>x.toFixed(d).replace('.',',');
+const KB=['afd',...P.map(p=>p.k)];
+
+$('weights').innerHTML=P.map(p=>`<div class="wrow"><label for="w_${p.k}">${p.n}</label><output id="w_${p.k}_o"></output><input type="range" id="w_${p.k}" min="0" max="100" step="1" value="${p.w}"><small>${p.why}</small></div>`).join('');
+$('base').innerHTML=KB.map(k=>`<label for="b_${k}">${nm(k)}<input type="number" id="b_${k}" min="0" max="60" step="0.1" value="${BASES[0].v[k]}" inputmode="decimal"></label>`).join('');
+$('presets').innerHTML=PRE.map(p=>`<button type="button" data-p="${p.id}">${p.n}</button>`).join('');
+$('bpre').innerHTML=BASES.map(b=>`<button type="button" data-b="${b.id}">${b.n}</button>`).join('');
+
+const norm=()=>{let u=0,v=0;while(!u)u=Math.random();while(!v)v=Math.random();return Math.sqrt(-2*Math.log(u))*Math.cos(2*Math.PI*v)};
+function gam(a){if(a<1)return gam(a+1)*Math.pow(Math.random(),1/a);const d=a-1/3,c=1/Math.sqrt(9*d);for(;;){let x,v;do{x=norm();v=1+c*x}while(v<=0);v=v*v*v;const u=Math.random();if(u<1-0.0331*x**4)return d*v;if(Math.log(u)<0.5*x*x+d*(1-v+Math.log(v)))return d*v}}
+const dir=a=>{const g=a.map(x=>gam(Math.max(x,0.02)));const s=g.reduce((p,q)=>p+q,0);return g.map(x=>x/s)};
+function sl(sh,seats=630){const ks=Object.keys(sh).filter(k=>sh[k]>=5);const out={};ks.forEach(k=>out[k]=0);for(let i=0;i<seats;i++){let best=null,bv=-1;for(const k of ks){const v=sh[k]/(2*out[k]+1);if(v>bv){bv=v;best=k}}out[best]++}return out}
+function lr(vals,total){const fl=vals.map(v=>Math.floor(v));let r=total-fl.reduce((a,b)=>a+b,0);vals.map((v,i)=>[v-fl[i],i]).sort((a,b)=>b[0]-a[0]).forEach(([,i])=>{if(r>0){fl[i]++;r--}});return fl}
+const q=(a,p)=>{const s=[...a].sort((x,y)=>x-y);return s[Math.min(s.length-1,Math.floor(p*s.length))]};
+const word=p=>p>=0.9?['sehr wahrscheinlich','v5']:p>=0.6?['wahrscheinlich','v4']:p>0.4?['offen','v3']:p>0.1?['unwahrscheinlich','v2']:['sehr unwahrscheinlich','v1'];
+
+/* deterministic shares for given nv/nf (percent of AfD voters) */
+function shareFor(S,bs,nv,nf,wsum){
+ const A=S.b.afd/bs*100,rest=100-nv-nf,v={};
+ P.forEach(p=>v[p.k]=S.b[p.k]/bs*100+A*rest/100*S.w[p.k]/wsum);
+ v.nf=A*nf/100;
+ if(S.sol>0){const os=P.reduce((s,p)=>s+v[p.k],0);P.forEach(p=>v[p.k]-=S.sol*v[p.k]/os);v.nf+=S.sol}
+ const valid=100-A*nv/100;for(const k in v)v[k]=v[k]/valid*100;return v;
+}
+
+function read(){
+ const w={};P.forEach(p=>w[p.k]=+$('w_'+p.k).value);
+ const b={};KB.forEach(k=>b[k]=Math.max(0,+$('b_'+k).value||0));
+ return{nv:+$('nv').value,nf:+$('nf').value,sol:+$('sol').value,w,b,k:+$('unc').value};
+}
+
+function run(){
+ const S=read();
+ let nv=S.nv,nf=S.nf;if(nv+nf>100)nf=100-nv;
+ const rest=100-nv-nf;
+ $('nv_o').textContent=nv+' %';$('nf_o').textContent=nf+' %';$('sol_o').textContent=de(S.sol)+' Pp.';
+ $('rest_t').innerHTML=S.nv+S.nf>100?'<span class="warn">Nichtwahl und Nachfolgepartei ergeben zusammen mehr als 100 %. Der Anteil der Nachfolgepartei wird gekürzt.</span>':`Bleiben <b>${rest} %</b> der AfD-Wähler, die eine bestehende Partei wählen. So teilen sie sich auf:`;
+ const wsum=P.reduce((s,p)=>s+S.w[p.k],0)||1;
+ P.forEach(p=>$('w_'+p.k+'_o').textContent=Math.round(S.w[p.k]/wsum*100)+' %');
+ const bs=KB.reduce((s,k)=>s+S.b[k],0)||1;
+ $('bsum').innerHTML=Math.abs(bs-100)>0.05?`<span class="warn">Summe ${de(bs)} %, wird auf 100 % umgerechnet.</span>`:'Summe: 100 %.';
+ const A=S.b.afd/bs*100;
+
+ /* 100 Wähler */
+ const shares=[nv,nf,...P.map(p=>rest*S.w[p.k]/wsum)];
+ const cnt=lr(shares,100),dk=['nv','nf',...P.map(p=>p.k)];
+ let dots='';dk.forEach((k,i)=>{for(let j=0;j<cnt[i];j++)dots+=k==='nv'?'<i class="nv" title="geht nicht wählen"></i>':`<i style="background:${col(k)}" title="${nm(k)}"></i>`});
+ $('dots').innerHTML=dots;
+ $('dlg').innerHTML=dk.map((k,i)=>cnt[i]?`<span><i class="${k==='nv'?'nv':''}" style="${k==='nv'?'':'background:'+col(k)}"></i>${k==='nv'?'Nichtwahl':nm(k)}: ${cnt[i]}</span>`:'').join('');
+
+ /* Simulation */
+ const mean=shares.map(x=>x/100),N=2500,keys=[...P.map(p=>p.k),'nf'];
+ const sh={},se={};keys.forEach(k=>{sh[k]=[];se[k]=[]});
+ const cw=COAL.map(()=>0),toLoss=[];
+ for(let i=0;i<N;i++){
+  const base={};let tot=0;
+  KB.forEach(k=>{const v=S.b[k]/bs*100;const sd=Math.max(0.8,0.06*v);base[k]=Math.max(0,v+norm()*sd);tot+=base[k]});
+  for(const k in base)base[k]=base[k]/tot*100;
+  const f=dir(mean.map(x=>x*S.k)),Ai=base.afd,v={};
+  P.forEach((p,j)=>v[p.k]=base[p.k]+Ai*f[2+j]);
+  v.nf=Ai*f[1];
+  if(S.sol>0){const os=P.reduce((s,p)=>s+v[p.k],0);P.forEach(p=>v[p.k]-=S.sol*v[p.k]/os);v.nf+=S.sol}
+  const valid=100-Ai*f[0];toLoss.push(Ai*f[0]);
+  for(const k in v)v[k]=v[k]/valid*100;
+  const s=sl(v);
+  keys.forEach(k=>{sh[k].push(v[k]);se[k].push(s[k]||0)});
+  COAL.forEach((c,j)=>{if(c.m.reduce((t,k)=>t+(s[k]||0),0)>=316)cw[j]++});
+ }
+ const med={},seatMed={},pin={};keys.forEach(k=>{med[k]=q(sh[k],.5);seatMed[k]=q(se[k],.5);pin[k]=sh[k].filter(x=>x>=5).length/N});
+ const order=[...keys].sort((a,b)=>med[b]-med[a]);
+ const cn=(m,sep)=>{const o=[...m].sort((a,b)=>med[b]-med[a]).map(sn);return sep?o.slice(0,-1).join(', ')+' und '+o[o.length-1]:o.join(' + ')};
+ const loss=q(toLoss,.5);
+
+ /* Wenn-dann */
+ const top=P.map((p,i)=>[p.k,cnt[2+i]]).sort((a,b)=>b[1]-a[1])[0];
+ const art=k=>k==='union'?'die Union':k==='sonst'?'kleine Parteien':k==='nf'?'die Nachfolgepartei':'die '+nm(k);
+ const first=order[0];
+ const under=keys.filter(k=>k!=='nf'&&k!=='sonst'&&pin[k]>0.1&&pin[k]<0.9);
+ $('story').innerHTML=[
+  `<b>Wenn</b> von 100 heutigen AfD-Wählern ${cnt[0]} nicht wählen, ${cnt[1]} eine Nachfolgepartei wählen und ${100-cnt[0]-cnt[1]} eine bestehende Partei, die meisten davon ${art(top[0])},`,
+  `<b>dann</b> sinkt die Wahlbeteiligung um etwa ${de(loss)} Prozentpunkte. Stärkste Kraft wäre ${art(first)} mit rund ${Math.round(med[first])} %. Die Nachfolgepartei käme auf etwa ${Math.round(med.nf)} %; dass sie in den Bundestag einzieht, ist <b>${word(pin.nf)[0]}</b>.`,
+  `Eine Mehrheit für ${cn(COAL[0].m,1)} allein wäre <b>${word(cw[0]/N)[0]}</b>, für ${cn(COAL[2].m,1)} zusammen <b>${word(cw[2]/N)[0]}</b>.`+(under.length?` Ob ${under.map(nm).join(' und ')} über 5 % ${under.length>1?'kommen':'kommt'}, ist offen und verschiebt die Mehrheiten spürbar.`:'')
+ ].map(x=>`<p>${x}</p>`).join('');
+
+ /* Faustregel */
+ const validNow=100-A*nv/100;
+ const need=Math.max(0,Math.min(100,(5*validNow-100*S.sol)/A));
+ $('rule').innerHTML=`<b>Faustregel: Ab etwa ${Math.round(need)} von 100 AfD-Wählern sitzt eine Nachfolgepartei im Bundestag.</b><p>Das gilt bei der eingestellten Nichtwahl${S.sol>0?' und dem Zulauf aus anderen Parteien':''} und einer AfD von ${de(A)} %. Eingestellt sind gerade ${nf} von 100. Deshalb hängen die Mehrheiten so stark an dieser einen Annahme.</p>`;
+
+ /* Mehrheiten in Worten */
+ $('maj').innerHTML=COAL.map((c,j)=>{const p=cw[j]/N,[w,cl]=word(p);return `<div class="mj"><span>${cn(c.m)}</span><em class="${cl}">${w}</em><small>in ${Math.round(p*10)} von 10 Durchgängen${c.m.includes('nf')?' · zeigt nur das Gewicht der Nachfolgepartei':''}</small></div>`}).join('');
+
+ /* Zahlen */
+ const max=Math.max(40,...keys.map(k=>q(sh[k],.9)))*1.05;
+ $('bars').innerHTML=order.map(k=>{const lo=q(sh[k],.1),hi=q(sh[k],.9),m=med[k],p=pin[k];
+  return `<div class="row"><div class="nm">${nm(k)}</div><div class="track"><div class="fill" style="width:${m/max*100}%;background:${col(k)}"></div><div class="ci" style="left:${lo/max*100}%;width:${Math.max(.5,(hi-lo)/max*100)}%"></div><div class="thr" style="left:${5/max*100}%"></div></div><div class="val">${de(m)} % · ${seatMed[k]} Sitze<small>${p<0.995&&p>0.005?'im Bundestag: '+Math.round(p*100)+' %':'Spanne '+de(lo)+'–'+de(hi)+' %'}</small></div></div>`}).join('');
+ const b0={};KB.forEach(k=>b0[k]=S.b[k]/bs*100);
+ const s0=sl(b0),sMed=sl(med);
+ const so=['linke','spd','gruene','bsw','fdp','sonst','union','nf','afd'];
+ const bar=s=>so.filter(k=>s[k]>0).map(k=>`<div title="${nm(k)}: ${s[k]}" style="width:${s[k]/630*100}%;background:${col(k)}"></div>`).join('');
+ $('s0').innerHTML=bar(s0);$('s1').innerHTML=bar(sMed);
+ $('lg').innerHTML=so.filter(k=>(s0[k]||0)+(sMed[k]||0)>0).map(k=>`<span><i style="background:${col(k)}"></i>${nm(k)}: ${s0[k]||0} → ${k==='afd'?'–':(sMed[k]||0)}</span>`).join('');
+ $('coalnum').innerHTML=COAL.map((c,j)=>`<div class="row"><div class="nm" style="grid-column:1/3">${cn(c.m)}</div><div class="val">${Math.round(cw[j]/N*100)} %</div></div>`).join('');
+
+ /* Karte */
+ const steps=[0,10,20,30,40,50,60];
+ let mh='';
+ for(const y of [...steps].reverse()){
+  mh+=`<div class="ax">${y} %</div>`;
+  for(const x of steps){
+   if(x+y>100){mh+='<button type="button" disabled aria-label="nicht möglich"></button>';continue}
+   const v=shareFor(S,bs,x,y,wsum),s=sl(v),seat=m=>m.reduce((t,k)=>t+(s[k]||0),0);
+   const c=seat(['union','spd'])>=316?'c1':seat(['union','spd','gruene'])>=316?'c2':'c3';
+   const cur=Math.round(nv/10)*10===x&&Math.round(nf/10)*10===y;
+   mh+=`<button type="button" class="${c}${cur?' cur':''}" data-x="${x}" data-y="${y}" aria-label="Nichtwahl ${x} %, Nachfolgepartei ${y} %">${v.nf>=5?'<span class="nfd"></span>':''}</button>`;
+  }
+ }
+ mh+='<div></div>'+steps.map(x=>`<div class="ax">${x} %</div>`).join('');
+ $('map').innerHTML=mh;
+ $('map').insertAdjacentHTML('beforeend','<div></div><div class="ax" style="grid-column:2/-1">Anteil, der nicht wählt →</div>');
+ $('map').insertAdjacentHTML('afterbegin','<div class="ax" style="grid-column:1/-1;justify-content:start;place-items:start">↑ Anteil, der eine Nachfolgepartei wählt</div>');
+
+ let act=null;
+ document.querySelectorAll('#presets button').forEach(btn=>{const p=PRE.find(x=>x.id===btn.dataset.p);const on=p.nv===S.nv&&p.nf===S.nf&&p.sol===S.sol&&P.every(x=>p.w[x.k]===S.w[x.k]);btn.classList.toggle('on',on);if(on)act=p});
+ $('pdesc').textContent=act?act.d:'Eigene Einstellungen. Wähle ein Szenario, um zu einem Ausgangspunkt zurückzukehren.';
+ document.querySelectorAll('#bpre button').forEach(btn=>{const b=BASES.find(x=>x.id===btn.dataset.b);btn.classList.toggle('on',KB.every(k=>Math.abs(b.v[k]-S.b[k])<0.01))});
+}
+
+let t;const go=()=>{clearTimeout(t);t=setTimeout(run,120)};
+document.addEventListener('input',e=>{if(e.target.matches('input,select'))go()});
+document.addEventListener('change',e=>{if(e.target.matches('select'))go()});
+$('presets').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;const p=PRE.find(x=>x.id===b.dataset.p);$('nv').value=p.nv;$('nf').value=p.nf;$('sol').value=p.sol;P.forEach(x=>$('w_'+x.k).value=p.w[x.k]);run()});
+$('bpre').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;const v=BASES.find(x=>x.id===b.dataset.b).v;KB.forEach(k=>$('b_'+k).value=v[k]);run()});
+$('map').addEventListener('click',e=>{const b=e.target.closest('button[data-x]');if(!b)return;$('nv').value=b.dataset.x;$('nf').value=b.dataset.y;run();$('ergebnis').scrollIntoView({behavior:matchMedia('(prefers-reduced-motion:reduce)').matches?'auto':'smooth'})});
+run();
+}
+</script>
+<script type="module">const h=self.claude?.hot,$=i=>document.getElementById(i),v=e=>/checkbox|radio/.test(e.type)?e.checked:e.value,was={},t={},L=new Promise(r=>addEventListener('DOMContentLoaded',r)).then(()=>document.querySelectorAll('input,textarea,select').forEach(e=>{if(/^[cr]|-o/.test(e.type)||!/[^a-z](file|select-m.*|pass(wd|words?|code|phrase|port)?|pwd|[a-z]*(secret|token)|(api|private)[\W_]*keys?|cc(n.*)?|(credit|debit)?card(n.*)?|cv[vc]|security[\W_]*(code|num.*)|ssn|iban|pin(code)?|t?otp|(account|routing)[\W_]*n(um(ber)?|o)|one-time)[^a-z]/i.test(['',e.type,e.id,e.name,e.autocomplete,e.ariaLabel,e.placeholder,e.labels?.[0]?.textContent,''].join().replace(/[A-Z]+/g,c=>' '+c)))was[e.id]=v(e)}));let n=0;for(const x of['keydown','pointerdown'])addEventListener(x,e=>e.isTrusted&&(n=0),true);addEventListener('input',e=>{t[e.target.id]=1;h?.snapshot(()=>({_:Object.keys(t).filter(i=>i in was&&$(i)).map(i=>[i,was[i],v($(i))]),n:n+1}))},true);h?.ready(async d=>{await L;if((n=d.n|0)<9)d._?.forEach(([i,a,b])=>{const e=$(i),c=e&&v(e);if(e&&was[i]===a&&c!==b)if(b===!!b)e.click();else if(e.value=b,e.value!==b)e.value=c;else for(const x of['input','change'])e.dispatchEvent(new Event(x,{bubbles:true}))})})</script>
+</body>
+</html>
